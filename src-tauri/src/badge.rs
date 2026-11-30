@@ -12,11 +12,14 @@ use crate::texts;
 
 pub const BADGE: &str = "badge";
 const PAGE: &str = "badge.html";
-/// The window as small as it goes; Windows keeps it at its minimum size (about 136 x 39), and the page draws the
-/// badge at 28 px in its top left corner, so the corner is where the badge goes (logical pixels).
-const SIZE: LogicalSize<f64> = LogicalSize::new(28.0, 28.0);
-/// Above and right of the pointer's tip, exactly as Agent-Orc places it (its DictationPointer.vue; logical pixels).
-const OFFSET: LogicalPosition<f64> = LogicalPosition::new(14.0, -38.0);
+/// The window as small as it goes; Windows keeps it at its minimum size (about 136 x 39). The page draws the 28 px
+/// badge in its top left corner with a rim of `RIM` around it, where the GPU mark overhangs the badge's corner as at
+/// Agent-Orc's microphone (logical pixels).
+const SIZE: LogicalSize<f64> = LogicalSize::new(38.0, 38.0);
+const RIM: f64 = 5.0;
+/// The badge above and right of the pointer's tip, exactly as Agent-Orc places it (its DictationPointer.vue: 14, -38;
+/// logical pixels); the window starts the rim before it.
+const OFFSET: LogicalPosition<f64> = LogicalPosition::new(14.0 - RIM, -38.0 - RIM);
 
 // While the badge shows, the hook's moves move it.
 static FOLLOWING: AtomicBool = AtomicBool::new(false);

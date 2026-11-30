@@ -1,8 +1,13 @@
 html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
 /* The look and the phases of the badge are the STT-Suite's (dictation-badge.css, copied from there). Here only where it
-   sits: 28 px as in Agent-Orc, at the window's top left: Windows makes a window no smaller than its minimum size (about
-   136 x 39), so filling the window would make the badge bigger and centre it far from the pointer. The rest of the
-   window is clear and lets clicks through. */
+   sits: 28 px as in Agent-Orc, at the window's top left (behind the rim of .dictation-mic below): Windows makes a
+   window no smaller than its minimum size (about 136 x 39), so filling the window would make the badge bigger and
+   centre it far from the pointer. The rest of the window is clear and lets clicks through. */
 .dictation-badge { display: block; width: 28px; height: 28px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
 /* With the shadow, which would otherwise win over the grey (the source's grey is a filter of its own). */
 .dictation-badge.transcribing { filter: grayscale(1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
+/* The GPU mark sits at the top right of this box (the source places it there). The box is the badge with a rim of 5 px
+   (RIM in badge.rs), as the badge stands inside the button at Agent-Orc's microphone: so the mark overhangs only the
+   badge's corner and leaves its bars and arcs free. */
+.dictation-mic { position: relative; display: block; box-sizing: border-box; width: 38px; height: 38px; padding: 5px; }
+.dictation-gpu[hidden] { display: none; }

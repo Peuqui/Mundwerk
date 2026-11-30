@@ -65,3 +65,19 @@ fn nobody_there_names_every_server() {
         other => panic!("expected unreachable, got {other:?}"),
     }
 }
+
+#[test]
+#[ignore = "needs a running STT-Suite"]
+fn the_status_answers_for_every_device() {
+    let token = std::fs::read_to_string(expand(&setting("MUNDWERK_LIVE_TOKEN_FILE"))).unwrap().trim().to_owned();
+    let live = setting("MUNDWERK_LIVE_URL");
+    let mut config = Config::parse(DEFAULT_CONFIG).unwrap();
+    config.server.urls = vec![NOBODY.into(), live];
+    config.server.token = token;
+    for device in [Device::Cpu, Device::Cuda, Device::Auto] {
+        config.transcription.device = device;
+        let on_gpu = SttClient::new(config.server.clone(), config.transcription.clone()).unwrap().on_gpu().unwrap();
+        println!("{device:?}: on GPU = {on_gpu}");
+        assert!(device != Device::Cpu || !on_gpu);
+    }
+}

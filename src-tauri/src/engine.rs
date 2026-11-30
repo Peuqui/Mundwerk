@@ -173,6 +173,7 @@ fn record(shared: &Shared, actions: &Receiver<Action>, reporter: &Reporter) {
                     Ok(recording) => {
                         current = Some(recording);
                         reporter.report(Status::Listening);
+                        mark_gpu(shared, reporter);
                     }
                     Err(error) => {
                         // The controller believes it records: put it back, or the next press would "stop".
@@ -201,6 +202,21 @@ fn record(shared: &Shared, actions: &Receiver<Action>, reporter: &Reporter) {
             }
         }
     }
+}
+
+/// Ask the STT-Suite whether this dictation can run on a GPU with a model loaded, and tell the badge. In a thread of
+/// its own, so that the recording does not wait for it; until it answers, and if it cannot, there is no mark.
+fn mark_gpu(shared: &Shared, reporter: &Reporter) {
+    reporter.gpu(false);
+    let (server, transcription) = {
+        let config = lock(&shared.config);
+        (config.server.clone(), config.transcription.clone())
+    };
+    let reporter = reporter.clone();
+    std::thread::spawn(move || match SttClient::new(server, transcription).and_then(|client| client.on_gpu()) {
+        Ok(on_gpu) => reporter.gpu(on_gpu),
+        Err(error) => log::warn!("GPU mark: {error}"),
+    });
 }
 
 fn limit_reached(config: &Config, recording: &Recording) -> bool {

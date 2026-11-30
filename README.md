@@ -89,7 +89,9 @@ grey transcribing, dark red rim and grey bars an error).
 
 The **badge** by the mouse pointer is the dictation badge of every program (its one source is STT-Suite/ui/badge/): the STT-Suite's logo in a round badge, above and right of the
 pointer's tip, moving with it while a dictation runs: its bars move and its rim is red while it listens (red also where
-motion is reduced), it is still and grey while it transcribes. The pointer itself stays as it is. The tray and program icons
+motion is reduced), it is still and grey while it transcribes. While a model is loaded on a GPU that this dictation can use, it carries a small
+"GPU" at its top right (the STT-Suite reports it when a dictation begins; until it answers, or if it does not, there is
+none; never with *CPU only*, with *GPU only* only for the GPU of the STT-Suite's own computer). The pointer itself stays as it is. The tray and program icons
 (`src-tauri/icons/`, `ui/icon.png`) are the same badge, made from that source by the STT-Suite's `scripts/render_badge_icons.py`;
 none of them is edited by hand. `docs/icons.png` is the overview of all of them (made with them, so it is never out of date). It can be switched
 off.

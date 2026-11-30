@@ -96,7 +96,9 @@ dunkelroter Rand und graue Balken ein Fehler).
 
 Das **Logo am Mauszeiger** ist das Diktat-Abzeichen aller Programme (seine eine Quelle ist STT-Suite/ui/badge/): das Logo der STT-Suite im runden Abzeichen, oben rechts an der
 Spitze des Zeigers, und es wandert mit, solange diktiert wird: Beim Zuhören bewegen sich seine Balken und sein Rand ist
-rot (rot auch, wo Bewegung abgeschaltet ist), beim Transkribieren steht es still und grau. Der Mauszeiger selbst bleibt,
+rot (rot auch, wo Bewegung abgeschaltet ist), beim Transkribieren steht es still und grau. Solange auf einer GPU, die dieses Diktat nutzen kann, ein Modell geladen ist,
+trägt es oben rechts ein kleines „GPU“ (die STT-Suite meldet es zu Beginn jedes Diktats; bis sie antwortet und wenn sie
+nicht antwortet, fehlt es; bei *Nur CPU* nie, bei *Nur GPU* nur für die GPU des Rechners der STT-Suite). Der Mauszeiger selbst bleibt,
 wie er ist. Abschaltbar. Die Symbole im Infobereich und das Programm-Icon (`src-tauri/icons/`, `ui/icon.png`) sind dasselbe
 Abzeichen, erzeugt aus dieser Quelle mit `scripts/render_badge_icons.py` der STT-Suite; keines wird von Hand bearbeitet. `docs/icons.png` ist die Übersicht aller Symbole (entsteht mit ihnen und ist deshalb nie veraltet).
 

@@ -14,6 +14,8 @@ use crate::{badge, place, texts, tray, OVERLAY};
 
 /// The event the overlay listens to.
 pub const STATUS_EVENT: &str = "mundwerk://status";
+/// The event the badge's GPU mark listens to (a bool: a model is loaded on a GPU this dictation can use).
+const GPU_EVENT: &str = "mundwerk://gpu";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(tag = "state", content = "detail", rename_all = "snake_case")]
@@ -56,6 +58,15 @@ impl Reporter {
         let app = self.app.clone();
         // Windows and tray belong to the main thread.
         let _ = self.app.run_on_main_thread(move || show(&app, &status));
+    }
+}
+
+impl Reporter {
+    /// Show or hide the GPU mark of the badge.
+    pub fn gpu(&self, on_gpu: bool) {
+        if let Err(error) = self.app.emit_to(badge::BADGE, GPU_EVENT, on_gpu) {
+            log::error!("badge GPU mark: {error}");
+        }
     }
 }
 
