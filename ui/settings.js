@@ -307,23 +307,6 @@ function insert() {
     ], () => ({ process: '', method: 'clipboard' }), t('insert.add')))
 }
 
-function replacements() {
-  return section(t('replacements.title'), t('replacements.hint'),
-    ...rows(config.replacements, (rule, index, render) => {
-      const kind = { value: rule.pattern === undefined || rule.pattern === null ? 'words' : 'pattern' }
-      const input = kind.value === 'words'
-        ? h('input', { type: 'text', class: 'grow', value: rule.variants.join(' | '), placeholder: 'Komm mit | Kommit', spellcheck: 'false', oninput: (event) => { rule.variants = event.target.value.split('|').map((variant) => variant.trim()).filter(Boolean) } })
-        : h('input', { type: 'text', class: 'grow', value: rule.pattern, placeholder: '(?i)\\bagent[ -]?org?\\b', spellcheck: 'false', oninput: (event) => { rule.pattern = event.target.value } })
-      return [
-        choice(kind, 'value', [['words', t('replacements.words')], ['pattern', t('replacements.pattern')]], () => {
-          if (kind.value === 'words') { rule.variants = rule.pattern ? [rule.pattern] : []; delete rule.pattern } else { rule.pattern = rule.variants.join('|'); rule.variants = [] }
-          render()
-        }),
-        input, h('span', {}, '→'), text(rule, 'replacement', { class: 'grow', placeholder: 'commit' }),
-      ]
-    }, () => ({ variants: [], replacement: '' }), t('replacements.add')))
-}
-
 function display() {
   return section(t('display.title'), null,
     h('div', { class: 'fields' },
@@ -351,7 +334,7 @@ function translateStatic() {
 }
 
 function draw() {
-  form.replaceChildren(languageSection(), triggers(), server(), recognition(), recording(), sounds(), insert(), replacements(), display(), system(),
+  form.replaceChildren(languageSection(), triggers(), server(), recognition(), recording(), sounds(), insert(), display(), system(),
     h('p', { class: 'muted' }, `${t('settings.saved_in')} `, h('code', {}, path)))
 }
 

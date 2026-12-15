@@ -1,5 +1,5 @@
 //! Mundwerk's logic without a user interface, testable on any machine: the settings, the triggers as text,
-//! when a dictation starts and ends, the replacement list, the space between dictations, the call to the STT-Suite,
+//! when a dictation starts and ends, the space between dictations, the call to the STT-Suite,
 //! the history, the WAV file, the Windows key codes.
 
 pub mod capture;
@@ -7,7 +7,6 @@ pub mod config;
 pub mod controller;
 pub mod history;
 pub mod i18n;
-pub mod replace;
 pub mod spacing;
 pub mod stt;
 pub mod trigger;

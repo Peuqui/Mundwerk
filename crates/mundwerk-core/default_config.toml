@@ -69,16 +69,6 @@ again_key = ""
 # process = "mstsc.exe"
 # method = "clipboard"
 
-# Words the speech recognition gets wrong, especially names. Each rule: what to look for and what to write instead.
-# variants = whole words, case ignored; pattern = a regular expression for what variants cannot say.
-[[replacements]]
-variants = ["Komm mit", "Kommit"]
-replacement = "commit"
-
-[[replacements]]
-variants = ["Falscode", "VS-Code"]
-replacement = "VS Code"
-
 [overlay]
 # floating = a small window that shows listening and transcribing, moved anywhere with the mouse (it remembers
 # where); tray_only = only the tray icon shows it.

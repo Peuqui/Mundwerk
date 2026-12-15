@@ -20,8 +20,11 @@ macOS und Linux zu laufen.
 - **Schreibt ins aktive Feld**, getippt (Unicode, mit Umlauten, ohne die Zwischenablage zu berühren) oder eingefügt, je
   Programm wählbar; ein Leerzeichen zwischen zwei Diktaten ins selbe Fenster; auf Wunsch Enter am Ende (schickt eine
   Chat-Nachricht sofort ab).
-- **Ersetzungsliste** für das, was die Erkennung falsch versteht, vor allem Namen: Varianten als ganze Wörter
-  (`Komm mit | Kommit → commit`) oder ein regulärer Ausdruck.
+- **Ersetzungen** für das, was die Erkennung falsch versteht, vor allem Namen, kommen aus der STT-Suite: Ihre
+  Einstellungen führen die Liste (`Komm mit | Kommit → commit` oder ein regulärer Ausdruck) und wenden sie auf jede
+  Antwort an, der Text bei Mundwerk ist also schon korrigiert. Mundwerk hatte bis Dezember 2026 eine eigene Liste; beim
+  Aktualisieren die Abschnitte `[[replacements]]` aus der `config.toml` löschen (der Tag `archive-main-2026-12-15`
+  bewahrt den alten Stand).
 - **Overlay** neben der Stelle, an der du schreibst, und das **Logo der STT-Suite am Mauszeiger**, solange diktiert
   wird (beim Zuhören bewegen sich seine Balken und sein Rand ist rot, beim Transkribieren wird es grau), wie bei
   Agent-Orc und SpeechPulse.
@@ -121,7 +124,6 @@ denselben Erklärungen, stehen in [`crates/mundwerk-core/default_config.toml`](c
 | Aufnahme | Mikrofon, Abbruchtaste, Mindestdauer, Anhalten nach Stille, Höchstdauer (beide aus, solange nicht gesetzt) |
 | Töne | an oder aus, Start, Ende, Abbruch, Lautstärke |
 | Einfügen | Tippen oder Zwischenablage, je Programm; Leerzeichen zwischen Diktaten; Enter am Ende; Taste für das letzte Diktat noch einmal |
-| Ersetzungen | Wörter oder reguläre Ausdrücke, und was stattdessen geschrieben wird |
 | Anzeige | Overlay oder nur das Symbol, sein Platz, das Logo am Mauszeiger, Deckkraft, wie lange ein Fehler stehen bleibt |
 | Verlauf und System | wie viele Diktate der Verlauf hält; mit dem System starten |
 
@@ -169,7 +171,7 @@ MUNDWERK_LIVE_URL=http://127.0.0.1:5080 MUNDWERK_LIVE_TOKEN_FILE=~/.config/stt-s
 ## Innen
 
 - `crates/mundwerk-core`: die Logik ohne Oberfläche, auf jedem Rechner getestet: Einstellungen, Auslöser, wann ein Diktat
-  beginnt und endet, das Live-Aufnehmen eines Auslösers, Ersetzungen, das Leerzeichen zwischen Diktaten, der Aufruf der
+  beginnt und endet, das Live-Aufnehmen eines Auslösers, das Leerzeichen zwischen Diktaten, der Aufruf der
   STT-Suite mit Rückfall, Verlauf, die Texte in beiden Sprachen.
 - `src-tauri`: die App: Infobereich, Overlay, Logo, Einstellungsfenster, der System-Hook, Mikrofon, Töne, Tippen. Unter
   Windows ein eigener Low-Level-Hook: Die übliche Bibliothek (rdev) ruft bei jeder Taste `ToUnicodeEx` auf und zerstört

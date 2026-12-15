@@ -1,6 +1,6 @@
 //! The run of a dictation. The hook thread asks the controller what a press means; the recorder thread opens and
 //! closes the microphone, plays the sounds and watches silence and length; the transcriber thread sends one
-//! recording after the other to the STT-Suite, corrects the text with the replacement list and writes it into the
+//! recording after the other to the STT-Suite (which corrects the text with its replacement list) and writes it into the
 //! field in front. So a new dictation can start while the last one is still being transcribed, in order. A recording
 //! the STT-Suite did not transcribe is kept (the tray sends it again); the key for the last dictation once more
 //! writes the newest of the history again.
@@ -14,7 +14,6 @@ use std::time::{Duration, Instant};
 use mundwerk_core::config::{fraction, Config, Insert};
 use mundwerk_core::controller::{Action, Controller, Event};
 use mundwerk_core::history::{Entry, History};
-use mundwerk_core::replace::Replacer;
 use mundwerk_core::stt::SttClient;
 use mundwerk_core::trigger::Modifiers;
 use mundwerk_core::wav;
@@ -250,7 +249,7 @@ fn transcribe(shared: &Shared, queue: &Receiver<Job>, reporter: &Reporter) {
     }
 }
 
-/// One recording: to the STT-Suite, through the replacement list, into the history, into the field. One the
+/// One recording: to the STT-Suite, into the history, into the field. One the
 /// STT-Suite did not transcribe is kept to send again; a text that could not be written is in the history.
 fn one(shared: &Shared, audio: Audio, inserter: Option<&mut Inserter>) -> Result<(), String> {
     let config = lock(&shared.config).clone();
@@ -268,7 +267,7 @@ fn one(shared: &Shared, audio: Audio, inserter: Option<&mut Inserter>) -> Result
         transcript.engine,
         transcript.text.len()
     );
-    let text = Replacer::new(&config.replacements).map_err(|error| error.to_string())?.apply(transcript.text.trim());
+    let text = transcript.text.trim().to_owned();
     if text.is_empty() {
         return Ok(());
     }

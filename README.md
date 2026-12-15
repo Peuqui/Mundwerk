@@ -19,8 +19,10 @@ Mundwerk is a small tray app for Windows (Rust and [Tauri](https://tauri.app)), 
 - **Writes into the focused field**, typed (Unicode, umlauts included, the clipboard untouched) or pasted, chosen per
   program; a space between two dictations into the same window; Enter at the end if you like (sends a chat message at
   once).
-- **Replacement list** for what the recognition gets wrong, names above all: variants as whole words
-  (`Komm mit | Kommit → commit`), or a regular expression.
+- **Replacements** for what the recognition gets wrong, names above all, come from the STT-Suite: its settings hold the
+  list (`Komm mit | Kommit → commit`, or a regular expression) and apply it to every answer, so Mundwerk's text is
+  already corrected. Mundwerk had its own list until December 2026; delete the `[[replacements]]` sections from your
+  `config.toml` when you update (the tag `archive-main-2026-12-15` keeps the old state).
 - **Overlay** next to where you write, and the **STT-Suite's logo by the mouse pointer** while dictating (its bars move
   and its rim is red while it listens, it turns grey while it transcribes), as in Agent-Orc and SpeechPulse.
 - **Nothing gets lost:** a history of the last dictations in the tray (a click copies one), a key that writes the last
@@ -115,7 +117,6 @@ explanations, are in [`crates/mundwerk-core/default_config.toml`](crates/mundwer
 | Recording | microphone, cancel key, shortest press, stop after silence, longest recording (both off unless set) |
 | Sounds | on or off, start, end, cancel, volume |
 | Writing | typing or clipboard, per program; space between dictations; Enter at the end; key for the last dictation once more |
-| Replacements | words or regular expressions, and what to write instead |
 | Display | overlay or tray only, its place, the badge by the pointer, opacity, how long an error shows |
 | History and system | how many dictations the history keeps; start with the system |
 
@@ -163,7 +164,7 @@ MUNDWERK_LIVE_URL=http://127.0.0.1:5080 MUNDWERK_LIVE_TOKEN_FILE=~/.config/stt-s
 ## Inside
 
 - `crates/mundwerk-core`: the logic without a user interface, tested on any machine: settings, triggers, when a dictation
-  starts and ends, taking a trigger live, replacements, the space between dictations, the STT-Suite call with its
+  starts and ends, taking a trigger live, the space between dictations, the STT-Suite call with its
   fallback, history, the texts in both languages.
 - `src-tauri`: the app: tray, overlay, badge, settings window, the system hook, microphone, sounds, typing. On Windows a
   low-level hook of its own: the usual library (rdev) calls `ToUnicodeEx` on every key and so breaks the dead keys

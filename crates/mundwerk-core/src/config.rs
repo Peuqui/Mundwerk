@@ -5,7 +5,6 @@ use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 
-use crate::replace::Replacer;
 use crate::trigger::Trigger;
 use crate::Error;
 
@@ -21,7 +20,6 @@ pub struct Config {
     pub recording: Recording,
     pub sounds: Sounds,
     pub insert: Insert,
-    pub replacements: Vec<Replacement>,
     pub overlay: Overlay,
     pub history: History,
     pub system: System,
@@ -144,18 +142,6 @@ impl Insert {
     }
 }
 
-/// One rule of the replacement list: either `variants` (whole words, case ignored) or `pattern` (a regular
-/// expression), never both.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct Replacement {
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub variants: Vec<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub pattern: Option<String>,
-    pub replacement: String,
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum OverlayMode {
@@ -258,7 +244,6 @@ impl Config {
         if !self.insert.again_key.is_empty() {
             Trigger::parse(&self.insert.again_key)?;
         }
-        Replacer::new(&self.replacements)?;
         for (name, value, lowest) in [
             ("recording.silence_level_percent", self.recording.silence_level_percent, 0),
             ("sounds.volume_percent", self.sounds.volume_percent, 0),
@@ -274,7 +259,7 @@ impl Config {
 }
 
 /// Put the values of `from` into `into` and keep the comments of `into`: a value keeps its place and trailing
-/// comment, a list of tables (triggers, replacements) the comment above its first entry. What `from` lacks goes.
+/// comment, a list of tables (the triggers) the comment above its first entry. What `from` lacks goes.
 fn merge(into: &mut toml_edit::Table, from: &toml_edit::Table) {
     let gone: Vec<String> = into.iter().map(|(key, _)| key.to_owned()).filter(|key| !from.contains_key(key)).collect();
     for key in gone {
@@ -338,7 +323,6 @@ mod tests {
         let mut config = Config::parse(DEFAULT_CONFIG).unwrap();
         config.triggers.truncate(1);
         config.triggers[0].input = "Ctrl+Shift+Alt+D".into();
-        config.replacements.clear();
         config.insert.per_program.push(ProgramMethod { process: "mstsc.exe".into(), method: InsertMethod::Clipboard });
         let text = config.to_text().unwrap();
         assert_eq!(Config::parse(&text).unwrap(), config);

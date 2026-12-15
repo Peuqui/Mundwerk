@@ -83,7 +83,7 @@
     "triggers.pass": "Durchlassen",
     "triggers.add": "+ Auslöser",
 
-    "server.hint": "Die Server werden der Reihe nach versucht; der nächste nur, wenn einer nicht erreichbar ist.",
+    "server.hint": "Die Server werden der Reihe nach versucht; der nächste nur, wenn einer nicht erreichbar ist. Die Ersetzungsliste (Namen und Wörter, die die Erkennung falsch versteht) stellt die STT-Suite selbst ein: auf ihrer Webseite, Reiter Konfiguration.",
     "server.add": "+ Server",
     "server.token": "Token",
     "server.token_hint": "Das Token der STT-Suite (auf ihrem Rechner in ~/.config/stt-suite/token).",
@@ -143,11 +143,6 @@
     "insert.process": "Prozessname, z. B. mstsc.exe",
     "insert.add": "+ Programm",
 
-    "replacements.title": "Ersetzungen",
-    "replacements.hint": "Was die Erkennung falsch versteht, vor allem Namen. Wörter: ganze Wörter, Groß- und Kleinschreibung egal, mehrere Varianten mit | trennen.",
-    "replacements.words": "Wörter",
-    "replacements.pattern": "Regulärer Ausdruck",
-    "replacements.add": "+ Ersetzung",
 
     "display.title": "Anzeige",
     "display.mode": "Zustand zeigen",
@@ -254,7 +249,7 @@
     "triggers.pass": "Pass on",
     "triggers.add": "+ Trigger",
 
-    "server.hint": "The servers are tried in order; the next one only when one cannot be reached.",
+    "server.hint": "The servers are tried in order; the next one only when one cannot be reached. The replacement list (names and words the recognition gets wrong) is set in the STT-Suite itself: on its web page, tab Configuration.",
     "server.add": "+ Server",
     "server.token": "Token",
     "server.token_hint": "The STT-Suite's token (on its machine in ~/.config/stt-suite/token).",
@@ -314,11 +309,6 @@
     "insert.process": "Process name, e.g. mstsc.exe",
     "insert.add": "+ Program",
 
-    "replacements.title": "Replacements",
-    "replacements.hint": "What the recognition gets wrong, names above all. Words: whole words, case ignored, several variants separated by |.",
-    "replacements.words": "Words",
-    "replacements.pattern": "Regular expression",
-    "replacements.add": "+ Replacement",
 
     "display.title": "Display",
     "display.mode": "Show the state",

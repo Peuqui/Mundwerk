@@ -3,14 +3,14 @@
 Stand: Diskussion, nicht begonnen (5. November 2026).
 
 Ziel: auf dem Handy in jede App diktieren, mit der eigenen STT-Suite statt der Spracheingabe von Gboard (die versteht
-manches „ziemlich banane“, Peuqui), mit Ersetzungsliste und Verlauf wie unter Windows.
+manches „ziemlich banane“, Peuqui), mit der Ersetzungsliste der STT-Suite (sie wendet sie selbst an) und Verlauf wie unter Windows.
 
 ## Warum nicht einfach die Windows-App
 
 Mundwerk unter Windows hängt sich mit einem System-Hook an Tastatur und Maus und „tippt“ den Text ins Fenster vorne. So
 etwas lässt Android nicht zu: Keine App sieht die Tasten anderer Apps oder schreibt einfach in sie hinein. Android hat
 dafür eigene, erlaubte Wege, und die verlangen eine eigene kleine App (Kotlin). Tauri kann zwar Android, aber keine
-Eingabemethode und keinen Bedienungshilfe-Dienst; die Logik (Ersetzungen, Aufruf der STT-Suite, Verlauf) ist schlank
+Eingabemethode und keinen Bedienungshilfe-Dienst; die Logik (Aufruf der STT-Suite, Verlauf) ist schlank
 genug, um sie dort neu zu schreiben oder `mundwerk-core` einzubinden.
 
 ## Weg 1: eine Spracheingabe als Eingabemethode (Tastatur)
