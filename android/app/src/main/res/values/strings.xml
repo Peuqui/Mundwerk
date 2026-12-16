@@ -4,7 +4,7 @@
     <string name="service_description">Shows a dictation button while a text field is active, records what you say, has your STT-Suite transcribe it and writes the text into the field. For that it reads which field has the focus and the text in it.</string>
     <string name="servers">STT-Suite addresses (one per line, tried in this order)</string>
     <string name="token">Token</string>
-    <string name="language">Language (as the STT-Suite takes it, e.g. de)</string>
+    <string name="language">Dictation language</string>
     <string name="device">Transcribe on</string>
     <string name="keyboard_hidden">Show only the button, no keyboard (long press on the button brings it)</string>
     <string name="save">Save</string>
@@ -33,4 +33,7 @@
     <string name="tone_style">Kind of tones</string>
     <string name="tone_style_rich">Rich (with reverb)</string>
     <string name="tone_style_sine">Sine (short)</string>
+    <string name="ui_language">App language</string>
+    <string name="ui_language_system">System language</string>
+    <string name="language_auto">Detect automatically</string>
 </resources>

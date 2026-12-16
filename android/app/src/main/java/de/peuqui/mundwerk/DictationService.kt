@@ -88,7 +88,7 @@ class DictationService : AccessibilityService() {
     }
 
     private fun startRecording() {
-        if (settings.servers.isEmpty()) return tell(getString(R.string.error_no_server))
+        if (settings.servers.isEmpty()) return tell(localized(R.string.error_no_server))
         starting = true
         bubble.setPhase(Phase.LISTENING)
         tones.playStart(::openMicrophone)
@@ -102,7 +102,7 @@ class DictationService : AccessibilityService() {
             return
         }
         bubble.setPhase(Phase.READY)
-        tell(getString(R.string.error_microphone))
+        tell(localized(R.string.error_microphone))
         update()
     }
 
@@ -163,12 +163,12 @@ class DictationService : AccessibilityService() {
     private fun insert(text: String) {
         if (text.isEmpty()) return
         history.add(text, settings[NumberSetting.HISTORY_SIZE])
-        if (!writeAtCursor(text)) return tell(getString(R.string.error_not_inserted, text))
+        if (!writeAtCursor(text)) return tell(localized(R.string.error_not_inserted, text))
         if (settings[Flag.PRESS_ENTER]) pressEnter()
     }
 
     private fun report(error: Throwable) {
-        tell(if (error is Unreachable) getString(R.string.error_unreachable, error.message) else error.message.orEmpty())
+        tell(if (error is Unreachable) localized(R.string.error_unreachable, error.message) else error.message.orEmpty())
     }
 
     private fun askGpu() {
@@ -180,6 +180,9 @@ class DictationService : AccessibilityService() {
             mainExecutor.execute { bubble.setGpu(loaded.getOrDefault(false)) }
         }
     }
+
+    // Asked anew each time: the language can be changed while the service runs.
+    private fun localized(id: Int, vararg values: Any?): String = inUiLanguage().getString(id, *values)
 
     private fun tell(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
 }

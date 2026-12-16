@@ -4,7 +4,7 @@
     <string name="service_description">Zeigt einen Diktier-Knopf, solange ein Textfeld aktiv ist, nimmt auf, lässt deine STT-Suite transkribieren und schreibt den Text ins Feld. Dafür liest der Dienst, welches Feld den Fokus hat und welcher Text darin steht.</string>
     <string name="servers">Adressen der STT-Suite (eine je Zeile, in dieser Reihenfolge)</string>
     <string name="token">Token</string>
-    <string name="language">Sprache (wie die STT-Suite sie nimmt, z. B. de)</string>
+    <string name="language">Diktiersprache</string>
     <string name="device">Transkribieren auf</string>
     <string name="keyboard_hidden">Nur den Knopf zeigen, keine Tastatur (langer Druck auf den Knopf holt sie)</string>
     <string name="save">Speichern</string>
@@ -32,4 +32,7 @@
     <string name="tone_style">Art der Töne</string>
     <string name="tone_style_rich">Klangvoll (mit Nachhall)</string>
     <string name="tone_style_sine">Sinus (kurz)</string>
+    <string name="ui_language">Sprache der App</string>
+    <string name="ui_language_system">Sprache des Handys</string>
+    <string name="language_auto">Automatisch erkennen</string>
 </resources>

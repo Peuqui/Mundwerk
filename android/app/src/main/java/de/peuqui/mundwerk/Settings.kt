@@ -9,6 +9,9 @@ enum class Device(val field: String) { AUTO("auto"), CUDA("cuda"), CPU("cpu") }
 /** The kind of the tones: with reverb, or short sine tones. */
 enum class ToneStyle { RICH, SINE }
 
+/** The dictation languages offered, as the STT-Suite takes them; `auto` detects the language. */
+val DICTATION_LANGUAGES = listOf("auto", "de", "en", "es", "fr", "it", "nl", "pl", "pt")
+
 /** A whole-number setting; the defaults are those of the Windows app (default_config.toml). */
 enum class NumberSetting(val key: String, val default: Int) {
     MAX_DURATION_S("max_duration_s", 0),
@@ -41,6 +44,10 @@ class Settings(context: Context) {
     var language: String
         get() = text("language", "de")
         set(value) = put("language", value)
+
+    var uiLanguage: UiLanguage
+        get() = UiLanguage.valueOf(text("ui_language", UiLanguage.SYSTEM.name))
+        set(value) = put("ui_language", value.name)
 
     var device: Device
         get() = Device.valueOf(text("device", Device.AUTO.name))

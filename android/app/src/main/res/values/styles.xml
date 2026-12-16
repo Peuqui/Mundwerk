@@ -51,6 +51,10 @@
         <item name="android:background">@drawable/field</item>
     </style>
 
+    <style name="Dropdown" parent="Field">
+        <item name="android:background">@drawable/dropdown</item>
+    </style>
+
     <style name="SoftButton">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

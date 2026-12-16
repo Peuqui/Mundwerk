@@ -57,7 +57,6 @@ class Bubble(
 
     private val cancelSize = (CANCEL_DP * resources.displayMetrics.density).roundToInt()
     private val cancel = ImageView(context).apply {
-        contentDescription = context.getString(R.string.cancel)
         setImageResource(R.drawable.cancel)
         setOnClickListener { onCancel() }
     }
@@ -98,6 +97,7 @@ class Bubble(
 
     fun show() {
         if (shown) return
+        cancel.contentDescription = context.inUiLanguage().getString(R.string.cancel)
         windows.addView(this, layout)
         shown = true
     }

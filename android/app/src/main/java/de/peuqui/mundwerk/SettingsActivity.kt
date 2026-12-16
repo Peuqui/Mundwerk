@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -21,6 +22,8 @@ import java.util.Date
 import java.util.Locale
 
 class SettingsActivity : Activity() {
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(base.inUiLanguage())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.settings)
@@ -28,7 +31,8 @@ class SettingsActivity : Activity() {
 
         val servers = findViewById<EditText>(R.id.servers)
         val token = findViewById<EditText>(R.id.token)
-        val language = findViewById<EditText>(R.id.language)
+        val language = findViewById<Spinner>(R.id.language)
+        val uiLanguage = findViewById<Spinner>(R.id.ui_language)
         val device = findViewById<Spinner>(R.id.device)
         val numbers = mapOf(
             NumberSetting.CONNECT_TIMEOUT_MS to R.id.connect_timeout_ms,
@@ -45,6 +49,19 @@ class SettingsActivity : Activity() {
         ).mapValues { findViewById<Switch>(it.value) }
         device.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, Device.entries.map { it.field })
 
+        val locale = resources.configuration.locales[0]
+        fun nameOf(code: String) = if (code == "auto") {
+            getString(R.string.language_auto)
+        } else {
+            Locale.forLanguageTag(code).getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
+        }
+        language.adapter =
+            ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, DICTATION_LANGUAGES.map(::nameOf))
+        // In the order of UiLanguage; a language is named in itself.
+        val uiLanguages = listOf(getString(R.string.ui_language_system), "Deutsch", "English")
+        uiLanguage.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, uiLanguages)
+        uiLanguage.setSelection(settings.uiLanguage.ordinal)
+
         val toneStyle = findViewById<Spinner>(R.id.tone_style)
         // In the order of ToneStyle.
         val styles = listOf(getString(R.string.tone_style_rich), getString(R.string.tone_style_sine))
@@ -53,7 +70,7 @@ class SettingsActivity : Activity() {
 
         servers.setText(settings.servers.joinToString("\n"))
         token.setText(settings.token)
-        language.setText(settings.language)
+        language.setSelection(DICTATION_LANGUAGES.indexOf(settings.language))
         device.setSelection(settings.device.ordinal)
         fun showNumbers() = numbers.forEach { (number, field) -> field.setText(String.format(Locale.ROOT, "%d", settings[number])) }
         showNumbers()
@@ -66,7 +83,7 @@ class SettingsActivity : Activity() {
         findViewById<Button>(R.id.save).setOnClickListener {
             settings.servers = servers.text.toString().lines()
             settings.token = token.text.toString().trim()
-            settings.language = language.text.toString().trim()
+            settings.language = DICTATION_LANGUAGES[language.selectedItemPosition]
             settings.device = Device.entries[device.selectedItemPosition]
             settings.toneStyle = ToneStyle.entries[toneStyle.selectedItemPosition]
             // An emptied field keeps the value it had, and shows it again.
@@ -77,6 +94,11 @@ class SettingsActivity : Activity() {
             history.entries = history.entries.take(settings[NumberSetting.HISTORY_SIZE])
             showHistory()
             Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show()
+            val chosen = UiLanguage.entries[uiLanguage.selectedItemPosition]
+            if (chosen != settings.uiLanguage) {
+                settings.uiLanguage = chosen
+                recreate()
+            }
         }
         findViewById<Button>(R.id.allow_microphone).setOnClickListener {
             requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 0)
@@ -99,7 +121,8 @@ class SettingsActivity : Activity() {
     private fun showHistory() {
         val list = findViewById<LinearLayout>(R.id.history)
         list.removeAllViews()
-        val format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
+        val format =
+            DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, resources.configuration.locales[0])
         for (entry in HistoryStore(this).entries) {
             val row = layoutInflater.inflate(R.layout.history_entry, list, false) as TextView
             row.text = getString(R.string.history_entry, format.format(Date(entry.time)), entry.text)

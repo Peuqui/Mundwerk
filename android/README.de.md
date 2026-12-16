@@ -15,8 +15,9 @@ Stand: frühe Fassung, auf einem Handy mit Android 13 erprobt: Diktat und langer
 Android 10 ist noch nicht erprobt. Ab Android 10; ab Android 13 schreibt die App wie eine Tastatur,
 darunter setzt sie den ganzen Feldtext neu.
 
-Die Oberfläche der App ist Deutsch oder Englisch, je nach Sprache des Handys. Die Diktiersprache ist eine eigene
-Einstellung und steht ab Werk auf `de`; `en` für Englisch, `auto` für automatische Erkennung.
+Die Oberfläche der App ist Deutsch oder Englisch: ab Werk nach der Sprache des Handys, in der App auch fest wählbar. Die
+Diktiersprache ist eine eigene Auswahl und steht ab Werk auf Deutsch; es gibt auch Englisch, weitere Sprachen und die
+automatische Erkennung.
 
 ## Was du brauchst
 

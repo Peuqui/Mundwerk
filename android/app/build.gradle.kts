@@ -16,8 +16,8 @@ android {
         applicationId = "de.peuqui.mundwerk"
         minSdk = 29
         targetSdk = 37
-        versionCode = 11
-        versionName = "0.3.0"
+        versionCode = 12
+        versionName = "0.3.1"
     }
 
     if (signingFile.isFile) {
@@ -29,6 +29,9 @@ android {
         }
         buildTypes.getByName("release").signingConfig = release
     }
+
+    // The app switches its language itself, so an app bundle must carry every language.
+    bundle { language { enableSplit = false } }
 
     // The tones are the Windows app's files.
     sourceSets.getByName("main").assets.directories.add("../../assets/sounds")

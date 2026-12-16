@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A field with an arrow, so that a list shows as one. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/field" />
+    <item
+        android:drawable="@drawable/arrow_down"
+        android:width="20dp"
+        android:height="20dp"
+        android:gravity="end|center_vertical"
+        android:right="12dp" />
+</layer-list>
