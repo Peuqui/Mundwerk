@@ -2,10 +2,7 @@ package de.peuqui.mundwerk
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.pow
-import kotlin.math.sin
 
 /** Where a tone counts as over: its last moment above this share of its peak (-20 dB), as in Agent-Orc. */
 private const val HEARD_SHARE_OF_PEAK = 0.1
@@ -46,19 +43,4 @@ class Wave(val sampleRate: Int, val channels: Int, val samples: ShortArray) {
             throw IllegalArgumentException("no data chunk")
         }
     }
-}
-
-private const val BEEP_RATE = 48_000
-private const val BEEP_VOLUME = 0.3
-// The beep fades out exponentially to this level, which cannot be zero.
-private const val BEEP_FADE_TO = 0.01
-
-/** A short sine tone, as Agent-Orc makes its "Sinus" tones (frontend/src/sounds.ts, the same values). */
-fun beep(frequency: Int, millis: Int): Wave {
-    val count = BEEP_RATE * millis / 1000
-    val samples = ShortArray(count) { at ->
-        val gain = BEEP_VOLUME * (BEEP_FADE_TO / BEEP_VOLUME).pow(at.toDouble() / count)
-        (sin(2 * PI * frequency * at / BEEP_RATE) * gain * Short.MAX_VALUE).toInt().toShort()
-    }
-    return Wave(BEEP_RATE, 1, samples)
 }

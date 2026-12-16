@@ -7,7 +7,8 @@ STT-Suite transcribe it and writes the text at the cursor. A long press brings o
 otherwise is a setting. The button can be dragged. Start and end sound like in the Windows app (`assets/sounds/`, at the
 media volume).
 
-While it records, a ✕ next to the button discards the recording. Adjustable as in the Windows app: longest recording and
+While it records, a ✕ next to the button discards the recording. If the STT-Suite could not transcribe a recording,
+a ↻ there sends it again; if a text found no field, the button beside the badge inserts it. Adjustable as in the Windows app: longest recording and
 end after silence (off by default), tones (melodic or sine) and their volume, Enter after the text (from Android 11),
 the waiting time per address and the size of the history; the history is in the app, a tap copies an entry.
 

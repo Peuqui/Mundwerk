@@ -6,6 +6,8 @@ const { listen } = window.__TAURI__.event
 const CAPTURE_EVENT = 'mundwerk://capture'
 const BUILTIN_PREFIX = 'builtin:'
 const OWN_FILE = 'file'
+// The dictation languages offered, as the STT-Suite takes them (the Android app offers the same).
+const DICTATION_LANGUAGES = ['auto', 'de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt']
 
 const form = document.getElementById('form')
 const message = document.getElementById('message')
@@ -245,10 +247,15 @@ function server() {
 }
 
 function recognition() {
+  const names = new Intl.DisplayNames([language], { type: 'language' })
+  const languages = DICTATION_LANGUAGES.map((code) => [code, code === 'auto' ? t('recognition.language_auto') : names.of(code)])
+  const chosen = config.transcription.language
+  // A code written into the file by hand stays selectable.
+  if (!DICTATION_LANGUAGES.includes(chosen)) languages.push([chosen, chosen])
   return section(t('recognition.title'), t('recognition.hint'),
     h('div', { class: 'fields' },
       field(t('recognition.device'), choice(config.transcription, 'device', [['auto', t('recognition.device_auto')], ['cuda', t('recognition.device_cuda')], ['cpu', t('recognition.device_cpu')]])),
-      field(t('recognition.language'), text(config.transcription, 'language', { class: 'short' }), t('recognition.language_hint'))))
+      field(t('recognition.language'), choice(config.transcription, 'language', languages))))
 }
 
 function recording() {
@@ -269,7 +276,7 @@ function soundField(key) {
   const builtin = sounds[key].startsWith(BUILTIN_PREFIX)
   const state = { kind: builtin ? sounds[key].slice(BUILTIN_PREFIX.length) : OWN_FILE }
   const path = h('input', { type: 'text', value: builtin ? '' : sounds[key], placeholder: t('sounds.path'), hidden: builtin, oninput: (event) => { sounds[key] = event.target.value } })
-  const options = [['ping', t('sounds.ping')], ['pong', t('sounds.pong')], ['break', t('sounds.break')], [OWN_FILE, t('sounds.own_file')]]
+  const options = [['ping', t('sounds.ping')], ['pong', t('sounds.pong')], ['break', t('sounds.break')], ['sine-high', t('sounds.sine_high')], ['sine-mid', t('sounds.sine_mid')], ['sine-low', t('sounds.sine_low')], [OWN_FILE, t('sounds.own_file')]]
   const select = choice(state, 'kind', options, () => {
     path.hidden = state.kind !== OWN_FILE
     sounds[key] = state.kind === OWN_FILE ? path.value : BUILTIN_PREFIX + state.kind

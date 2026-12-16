@@ -7,7 +7,9 @@ lässt die STT-Suite transkribieren und schreibt den Text an die Schreibmarke. L
 Tastatur; ob sie sonst erscheint, ist eine Einstellung. Der Knopf lässt sich verschieben. Start und Ende klingen wie in der Windows-App (`assets/sounds/`, in der
 Medienlautstärke).
 
-Während der Aufnahme steht neben dem Knopf ein ✕, das sie verwirft. Wie in der Windows-App einstellbar: längste
+Während der Aufnahme steht neben dem Knopf ein ✕, das sie verwirft. Konnte die STT-Suite eine
+Aufnahme nicht transkribieren, steht dort ↻ und sendet sie erneut; fand ein Text kein Feld, fügt der Knopf daneben ihn
+ein. Wie in der Windows-App einstellbar: längste
 Aufnahme und Ende nach Stille (ab Werk aus), Töne (klangvoll oder Sinus, wie in Agent-Orc) und ihre Lautstärke, Enter nach dem Text (ab Android 11), die
 Wartezeit je Adresse und die Größe des Verlaufs; der Verlauf steht in der App, Antippen kopiert.
 

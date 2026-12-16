@@ -27,6 +27,9 @@ class DictationService : AccessibilityService() {
     // The start tone plays; the microphone opens after it.
     private var starting = false
     private var transcribing = false
+    // What a dictation left behind: a recording the STT-Suite did not transcribe, a text no field took.
+    private var failed: ByteArray? = null
+    private var unwritten: String? = null
 
     private var fieldActive = false
 
@@ -37,7 +40,7 @@ class DictationService : AccessibilityService() {
         settings = Settings(this)
         tones = Tones(this, settings)
         history = HistoryStore(this)
-        bubble = Bubble(this, settings, ::toggleRecording, ::toggleKeyboard, ::cancelRecording)
+        bubble = Bubble(this, settings, ::toggleRecording, ::toggleKeyboard, ::onSide)
         update()
     }
 
@@ -132,6 +135,30 @@ class DictationService : AccessibilityService() {
         transcribe(wav)
     }
 
+    private fun onSide(side: Side) {
+        when (side) {
+            Side.CANCEL -> cancelRecording()
+            Side.RESEND -> resend()
+            Side.INSERT -> unwritten?.let(::write)
+        }
+    }
+
+    private fun resend() {
+        val wav = failed ?: return
+        failed = null
+        showWaiting()
+        transcribe(wav)
+    }
+
+    // A text no field took comes first: it is the newer result, or the one a tap can finish at once.
+    private fun showWaiting() = bubble.setWaiting(
+        when {
+            unwritten != null -> Side.INSERT
+            failed != null -> Side.RESEND
+            else -> null
+        },
+    )
+
     private fun cancelRecording() {
         closeMicrophone()
         starting = false
@@ -153,7 +180,11 @@ class DictationService : AccessibilityService() {
             mainExecutor.execute {
                 transcribing = false
                 bubble.setPhase(Phase.READY)
-                result.fold(::insert, ::report)
+                result.fold(::insert) { error ->
+                    failed = wav
+                    showWaiting()
+                    report(error)
+                }
                 update()
                 askGpu()
             }
@@ -163,12 +194,20 @@ class DictationService : AccessibilityService() {
     private fun insert(text: String) {
         if (text.isEmpty()) return
         history.add(text, settings[NumberSetting.HISTORY_SIZE])
-        if (!writeAtCursor(text)) return tell(localized(R.string.error_not_inserted, text))
+        write(text)
+    }
+
+    private fun write(text: String) {
+        val written = writeAtCursor(text)
+        unwritten = if (written) null else text
+        showWaiting()
+        if (!written) return tell(localized(R.string.error_not_inserted, text))
         if (settings[Flag.PRESS_ENTER]) pressEnter()
     }
 
     private fun report(error: Throwable) {
-        tell(if (error is Unreachable) localized(R.string.error_unreachable, error.message) else error.message.orEmpty())
+        val what = if (error is Unreachable) localized(R.string.error_unreachable, error.message) else error.message.orEmpty()
+        tell(localized(R.string.error_resend_hint, what))
     }
 
     private fun askGpu() {

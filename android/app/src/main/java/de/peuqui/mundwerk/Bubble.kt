@@ -17,13 +17,21 @@ import kotlin.math.roundToInt
 
 /** The size of the floating window, as bubble.css lays it out. */
 private const val BUBBLE_DP = 40
-private const val CANCEL_DP = 40
+private const val SIDE_DP = 40
 
 enum class Phase { READY, LISTENING, TRANSCRIBING }
 
+/** What the small button beside the badge does. */
+enum class Side(val icon: Int, val label: Int) {
+    CANCEL(R.drawable.cancel, R.string.cancel),
+    RESEND(R.drawable.resend, R.string.resend),
+    INSERT(R.drawable.insert, R.string.insert_again),
+}
+
 /**
  * The floating dictation button: the STT-Suite's badge in a small window over all apps. A tap and a long press are
- * reported; dragging moves it. While it listens, a small cross beside it cancels the recording.
+ * reported; dragging moves it. A small button beside it cancels the recording while it listens, and otherwise offers
+ * what is still waiting: a recording to send again, or a text to insert.
  */
 @SuppressLint("ClickableViewAccessibility", "SetJavaScriptEnabled", "ViewConstructor")
 class Bubble(
@@ -31,7 +39,7 @@ class Bubble(
     private val settings: Settings,
     private val onTap: () -> Unit,
     private val onLongPress: () -> Unit,
-    private val onCancel: () -> Unit,
+    private val onSide: (Side) -> Unit,
 ) : FrameLayout(context) {
     private val windows = context.getSystemService(WindowManager::class.java)
     private val size = (BUBBLE_DP * resources.displayMetrics.density).roundToInt()
@@ -55,19 +63,18 @@ class Bubble(
         y = startY
     }
 
-    private val cancelSize = (CANCEL_DP * resources.displayMetrics.density).roundToInt()
-    private val cancel = ImageView(context).apply {
-        setImageResource(R.drawable.cancel)
-        setOnClickListener { onCancel() }
-    }
-    private val cancelLayout = WindowManager.LayoutParams(
-        cancelSize,
-        cancelSize,
+    private val sideSize = (SIDE_DP * resources.displayMetrics.density).roundToInt()
+    private val side = ImageView(context).apply { setOnClickListener { sideAction?.let(onSide) } }
+    private val sideLayout = WindowManager.LayoutParams(
+        sideSize,
+        sideSize,
         WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
         PixelFormat.TRANSLUCENT,
     ).apply { gravity = Gravity.TOP or Gravity.START }
-    private var cancelShown = false
+    private var sideShown = false
+    private var sideAction: Side? = null
+    private var waiting: Side? = null
 
     private var downX = 0f
     private var downY = 0f
@@ -97,36 +104,56 @@ class Bubble(
 
     fun show() {
         if (shown) return
-        cancel.contentDescription = context.inUiLanguage().getString(R.string.cancel)
         windows.addView(this, layout)
         shown = true
+        showSide()
     }
 
     fun hide() {
         if (!shown) return
-        showCancel(false)
         windows.removeView(this)
         shown = false
+        showSide()
     }
 
     fun setPhase(value: Phase) {
         phase = value
-        showCancel(shown && value == Phase.LISTENING)
+        showSide()
         render()
     }
 
-    private fun showCancel(wanted: Boolean) {
-        if (wanted) placeCancel()
-        if (wanted == cancelShown) return
-        if (wanted) windows.addView(cancel, cancelLayout) else windows.removeView(cancel)
-        cancelShown = wanted
+    /** What waits for the user, offered whenever the button is ready; `null`: nothing. */
+    fun setWaiting(value: Side?) {
+        waiting = value
+        showSide()
+    }
+
+    private fun showSide() {
+        sideAction = when {
+            !shown -> null
+            phase == Phase.LISTENING -> Side.CANCEL
+            phase == Phase.READY -> waiting
+            else -> null
+        }
+        sideAction?.let {
+            side.setImageResource(it.icon)
+            side.contentDescription = context.inUiLanguage().getString(it.label)
+            placeSide()
+        }
+        val wanted = sideAction != null
+        if (wanted == sideShown) {
+            if (wanted) windows.updateViewLayout(side, sideLayout)
+            return
+        }
+        if (wanted) windows.addView(side, sideLayout) else windows.removeView(side)
+        sideShown = wanted
     }
 
     // Beside the button, on the side with room, level with its middle.
-    private fun placeCancel() {
+    private fun placeSide() {
         val left = layout.x > resources.displayMetrics.widthPixels / 2
-        cancelLayout.x = if (left) layout.x - cancelSize else layout.x + size
-        cancelLayout.y = layout.y + (size - cancelSize) / 2
+        sideLayout.x = if (left) layout.x - sideSize else layout.x + size
+        sideLayout.y = layout.y + (size - sideSize) / 2
     }
 
     fun setGpu(value: Boolean) {
@@ -163,9 +190,9 @@ class Bubble(
                     layout.x = startX + dx.roundToInt()
                     layout.y = startY + dy.roundToInt()
                     windows.updateViewLayout(this, layout)
-                    if (cancelShown) {
-                        placeCancel()
-                        windows.updateViewLayout(cancel, cancelLayout)
+                    if (sideShown) {
+                        placeSide()
+                        windows.updateViewLayout(side, sideLayout)
                     }
                 }
             }

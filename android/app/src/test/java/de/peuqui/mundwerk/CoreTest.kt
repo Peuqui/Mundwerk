@@ -54,12 +54,10 @@ class CoreTest {
     }
 
     @Test
-    fun aBeepHasItsLengthAndFades() {
-        val tone = beep(1000, 150)
-        assertEquals(150, tone.millis)
-        val early = tone.samples.take(480).maxOf { it.toInt() }
-        val late = tone.samples.takeLast(480).maxOf { it.toInt() }
-        assert(early > 5 * late) { "$early $late" }
+    fun theSineTonesHaveTheirLengths() {
+        val lengths = listOf("sine-high", "sine-mid", "sine-low")
+            .map { Wave.parse(File("../../assets/sounds/$it.wav").readBytes()).millis }
+        assertEquals(listOf(150L, 200L, 300L), lengths)
     }
 
     /** Against a running STT-Suite; skipped without its address. */

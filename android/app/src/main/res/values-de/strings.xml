@@ -37,4 +37,7 @@
     <string name="language_auto">Automatisch erkennen</string>
     <!-- The language these texts are written in. -->
     <string name="text_language">de</string>
+    <string name="resend">Aufnahme erneut senden</string>
+    <string name="insert_again">Text einfügen</string>
+    <string name="error_resend_hint">%1$s\n↻ sendet die Aufnahme erneut.</string>
 </resources>

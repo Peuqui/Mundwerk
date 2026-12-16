@@ -38,4 +38,7 @@
     <string name="language_auto">Detect automatically</string>
     <!-- The language these texts are written in. -->
     <string name="text_language">en</string>
+    <string name="resend">Send the recording again</string>
+    <string name="insert_again">Insert the text</string>
+    <string name="error_resend_hint">%1$s\nTap ↻ to send the recording again.</string>
 </resources>

@@ -13,15 +13,17 @@ private class Tone(val wave: Wave, val heardMillis: Long)
 private class ToneSet(val start: Tone, val stop: Tone, val cancel: Tone)
 
 /**
- * The tones around the microphone, in Agent-Orc's two kinds: the recordings with their reverb (the files of the
- * Windows app, assets/sounds/ of the repository) or short sine tones.
+ * The tones around the microphone, in Agent-Orc's two kinds: with their reverb, or short sine tones. Both are the
+ * files of the Windows app (assets/sounds/ of the repository).
  */
 class Tones(context: Context, private val settings: Settings) {
     private val rich = ToneSet(
         recording(context, "ping.wav"), recording(context, "pong.wav"), recording(context, "break.wav"),
     )
-    // Lower and longer for the cancel: nothing is transcribed.
-    private val sine = ToneSet(sine(1000, 150), sine(600, 200), sine(400, 300))
+    // Lower and longer for the cancel: nothing is transcribed. A sine tone is waited for to its end, as in Agent-Orc.
+    private val sine = ToneSet(
+        sine(context, "sine-high.wav"), sine(context, "sine-mid.wav"), sine(context, "sine-low.wav"),
+    )
     private val main = Handler(Looper.getMainLooper())
 
     private val tones: ToneSet get() = if (settings.toneStyle == ToneStyle.RICH) rich else sine
@@ -46,13 +48,11 @@ class Tones(context: Context, private val settings: Settings) {
         if (settings[Flag.TONES]) play(tones.cancel)
     }
 
-    private fun recording(context: Context, name: String): Tone {
-        val wave = Wave.parse(context.assets.open(name).use { it.readBytes() })
-        return Tone(wave, wave.heardMillis)
-    }
+    private fun load(context: Context, name: String) = Wave.parse(context.assets.open(name).use { it.readBytes() })
 
-    // A sine tone is waited for to its end, as in Agent-Orc.
-    private fun sine(frequency: Int, millis: Int) = beep(frequency, millis).let { Tone(it, it.millis) }
+    private fun recording(context: Context, name: String) = load(context, name).let { Tone(it, it.heardMillis) }
+
+    private fun sine(context: Context, name: String) = load(context, name).let { Tone(it, it.millis) }
 
     // A track of its own for every tone, released at its end: nothing keeps the audio output awake.
     private fun play(tone: Tone) {

@@ -1,4 +1,4 @@
-//! The sounds at start, end and cancel: built in (ping, pong, break) or a WAV file. The settings
+//! The sounds at start, end and cancel: built in (ping, pong, break, three sine tones) or a WAV file. The settings
 //! window plays one to listen to it before it is saved.
 
 use std::io::Cursor;
@@ -13,6 +13,9 @@ const BUILTIN: &[(&str, &[u8])] = &[
     ("ping", include_bytes!("../../assets/sounds/ping.wav")),
     ("pong", include_bytes!("../../assets/sounds/pong.wav")),
     ("break", include_bytes!("../../assets/sounds/break.wav")),
+    ("sine-high", include_bytes!("../../assets/sounds/sine-high.wav")),
+    ("sine-mid", include_bytes!("../../assets/sounds/sine-mid.wav")),
+    ("sine-low", include_bytes!("../../assets/sounds/sine-low.wav")),
 ];
 
 #[derive(Clone, Copy)]
@@ -85,7 +88,7 @@ fn decode(source: &str) -> Result<Decoder<Cursor<Vec<u8>>>, String> {
             .iter()
             .find(|(builtin, _)| *builtin == name)
             .map(|(_, bytes)| bytes.to_vec())
-            .ok_or_else(|| format!("no built-in sound {name:?} (ping, pong, break)"))?,
+            .ok_or_else(|| format!("no built-in sound {name:?} (ping, pong, break, sine-high, sine-mid, sine-low)"))?,
         None => std::fs::read(source).map_err(|error| format!("sound {source:?}: {error}"))?,
     };
     Decoder::new(Cursor::new(bytes)).map_err(|error| format!("sound {source:?}: {error}"))
