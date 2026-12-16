@@ -1,9 +1,18 @@
 # Idee: Mundwerk auf Android
 
-Stand: Diskussion, nicht begonnen (5. November 2026).
+Stand: Diskussion, noch kein Code (16. Dezember 2026).
+
+## Entschieden bzw. vorgeschlagen (16. Dezember 2026)
+
+- Erster Schritt ist die schwebende Blase (Weg 2), Gboard bleibt als Tastatur: kurzer Druck diktiert, langer Druck holt
+  die Tastatur. HeliBoard und eine eigene Eingabemethode sind dafür nicht nötig.
+- Ab Android 13 fügt der Bedienungshilfe-Dienst selbst an der Schreibmarke ein (`AccessibilityService.getInputMethod()`,
+  `commitText`); das ersetzt den unten beschriebenen Umweg über `ACTION_SET_TEXT`.
+- Zielgerät: ein Handy mit Android 13. Zu prüfen: Mikrofon aus dem Dienst heraus, Akku-Verwaltung des Herstellers,
+  Freigabe „eingeschränkte Einstellungen“ für die selbst installierte App.
 
 Ziel: auf dem Handy in jede App diktieren, mit der eigenen STT-Suite statt der Spracheingabe von Gboard (die versteht
-manches „ziemlich banane“, Peuqui), mit der Ersetzungsliste der STT-Suite (sie wendet sie selbst an) und Verlauf wie unter Windows.
+manches „ziemlich banane“), mit der Ersetzungsliste der STT-Suite (sie wendet sie selbst an) und Verlauf wie unter Windows.
 
 ## Warum nicht einfach die Windows-App
 
@@ -36,19 +45,19 @@ Bedienungshilfe-Dienst ins aktive Feld. Kommt dem Windows-Mundwerk am nächsten.
   Zwischenablage (`ACTION_PASTE`).
 - In Android Auto sind solche Overlays stark eingeschränkt; wie es dort gehen kann, wäre zu klären.
 
-**Die Tastatur, die beim Antippen eines Felds hochkommt** (Peuqui: nervig), kann genau dieser Dienst unten halten: Eine
+**Die Tastatur, die beim Antippen eines Felds hochkommt** (nervig), kann genau dieser Dienst unten halten: Eine
 Bedienungshilfe darf die Bildschirmtastatur ausblenden (`AccessibilityService.getSoftKeyboardController()` mit
 `SHOW_MODE_HIDDEN`, seit Android 7). Solange der Diktat-Modus an ist, bleibt sie weg: ins Feld tippen, die Schreibmarke
 steht, keine Tastatur, die Blase diktiert hinein. Ein langer Druck auf die Blase holt die Tastatur zurück, wenn doch
 getippt werden soll.
 
-**Die Blase nur, wenn sie gebraucht wird** (Peuqui: dauernd sichtbar würde sie stören und Bildschirm verdecken): Der
+**Die Blase nur, wenn sie gebraucht wird** (dauernd sichtbar würde sie stören und Bildschirm verdecken): Der
 Dienst erfährt, wann ein Eingabefeld den Fokus bekommt und verliert (`TYPE_VIEW_FOCUSED`, Knoten `isEditable`). Die
 Blase erscheint also nur, solange ein Textfeld aktiv ist, klein neben ihm oder am Rand, und geht mit dem Fokus wieder;
 dazu verschiebbar und halb an den Rand zu schieben. Man sieht dann, was man jetzt sieht, nur ohne Tastatur und mit
 Mikrofon.
 
-**Oder ganz ohne Blase** (Peuqui: Tasten und Gesten sind eine gute Idee):
+**Oder ganz ohne Blase** (Tasten und Gesten sind eine gute Idee):
 
 - **Hardwaretaste:** Der Dienst darf Tasten abfangen (`FLAG_REQUEST_FILTER_KEY_EVENTS`); ein langer Druck auf „Leiser“
   startet und beendet das Diktat, wie unter Windows die Seitentaste der Maus.
@@ -72,7 +81,7 @@ eigenen Eingabefeldern (Web-Oberflächen, manche Chat-Apps) können sich anders 
 
 ## Empfehlung
 
-Peuqui findet die Blase am interessantesten, und mit der ausgeblendeten Tastatur passt sie am besten zu dem, was
+Die Blase ist der interessanteste Weg, und mit der ausgeblendeten Tastatur passt sie am besten zu dem, was
 Mundwerk unter Windows ist: tippen, diktieren, fertig, ohne Tastatur dazwischen. Also Weg 2, für eine App nur für sich
 selbst (nicht über Google Play). Weg 1 bleibt die Rückfallebene, falls eine wichtige App das Einfügen per Bedienungshilfe
 nicht mitmacht.
@@ -86,7 +95,7 @@ nicht mitmacht.
 
 ## Offene Fragen
 
-- Die Apps, um die es geht (Peuqui: alles, wo man sonst tippt): WhatsApp, E-Mail (FairEmail, Gmail), Browser. An ihnen
+- Die Apps, um die es geht (alles, wo man sonst tippt): WhatsApp, E-Mail (FairEmail, Gmail), Browser. An ihnen
   zuerst prüfen, ob das Einfügen an der Schreibmarke geht oder die Zwischenablage nötig ist. Erwartung: WhatsApp und
   FairEmail haben gewöhnliche Eingabefelder (geht); Gmail Betreff und Empfänger ja, beim Textteil hängt es an der App;
   im Browser gewöhnliche Formularfelder meist ja, Web-Editoren, die ihren Text selbst zeichnen, über die Zwischenablage.
@@ -94,4 +103,4 @@ nicht mitmacht.
   geht, hängt am Handy (Modell?).
 - Reicht zu Hause, oder soll es von Anfang an unterwegs gehen (dann zuerst der Proxy)?
 - Android Auto: gewünscht? Dann Weg 2 und seine Grenzen dort genauer ansehen.
-- Bauen auf dem Mini: Android-SDK und Build-Tools wären neu zu installieren.
+- Bauen: JDK 17 und das Android-SDK, Gradle kommt mit dem App-Projekt.

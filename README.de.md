@@ -184,7 +184,7 @@ MUNDWERK_LIVE_URL=http://127.0.0.1:5080 MUNDWERK_LIVE_TOKEN_FILE=~/.config/stt-s
 ## Ideen
 
 - [Mundwerk auf Android](docs/android.de.md): eine Spracheingabe-Tastatur oder eine schwebende Blase, mit der eigenen
-  STT-Suite statt Gboard. Diskussion, nicht begonnen.
+  STT-Suite statt Gboard. Diskussion, noch kein Code.
 
 ## Star History
 
