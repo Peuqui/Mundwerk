@@ -13,7 +13,8 @@ connect_timeout_ms = 1500
 # auto = the STT-Suite chooses GPU or CPU itself (its automatic list, GPU-Orc's traffic light); cuda or cpu = only
 # there. Engine and model are the STT-Suite's settings for the device: Mundwerk does not choose them.
 device = "auto"
-language = "de"
+# A language code such as de or en, or auto: the STT-Suite detects it.
+language = "auto"
 
 # What starts a dictation: a key, a combination ("Ctrl+Alt+Space") or a mouse button ("Mouse:X1", "Mouse:X2",
 # "Mouse:Middle"). hold = record while it is held; toggle = press once to start, once more to stop.

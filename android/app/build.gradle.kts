@@ -16,8 +16,8 @@ android {
         applicationId = "de.peuqui.mundwerk"
         minSdk = 29
         targetSdk = 37
-        versionCode = 13
-        versionName = "0.3.2"
+        versionCode = 14
+        versionName = "0.3.3"
     }
 
     if (signingFile.isFile) {

@@ -16,7 +16,7 @@ been tried yet. Runs from Android 10; from Android 13 the app writes like a keyb
 of the field anew.
 
 The app's own texts are German or English: by default following the phone, or chosen in the app. The language you dictate
-in is a separate choice and is German by default; English, further languages and automatic detection are offered.
+in is a separate choice and is detected automatically by default; German, English and further languages can be set.
 
 ## What you need
 

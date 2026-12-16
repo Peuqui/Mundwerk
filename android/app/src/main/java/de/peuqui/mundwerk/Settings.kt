@@ -42,7 +42,7 @@ class Settings(context: Context) {
         set(value) = put("token", value)
 
     var language: String
-        get() = text("language", "de")
+        get() = text("language", "auto")
         set(value) = put("language", value)
 
     var uiLanguage: UiLanguage

@@ -97,7 +97,7 @@
     "recognition.device_cuda": "Nur GPU",
     "recognition.device_cpu": "Nur CPU",
     "recognition.language": "Sprache der Diktate",
-    "recognition.language_hint": "Sprachcode, z. B. de oder en.",
+    "recognition.language_hint": "Sprachcode, z. B. de oder en; auto erkennt die Sprache selbst.",
 
     "recording.title": "Aufnahme",
     "recording.microphone": "Mikrofon",
@@ -263,7 +263,7 @@
     "recognition.device_cuda": "GPU only",
     "recognition.device_cpu": "CPU only",
     "recognition.language": "Language of the dictations",
-    "recognition.language_hint": "A language code, e.g. de or en.",
+    "recognition.language_hint": "A language code, e.g. de or en; auto detects the language.",
 
     "recording.title": "Recording",
     "recording.microphone": "Microphone",
