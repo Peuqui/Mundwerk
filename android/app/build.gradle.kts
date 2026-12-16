@@ -10,9 +10,12 @@ android {
         applicationId = "de.peuqui.mundwerk"
         minSdk = 29
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.1.3"
+        versionCode = 9
+        versionName = "0.2.3"
     }
+
+    // The tones are the Windows app's files.
+    sourceSets.getByName("main").assets.directories.add("../../assets/sounds")
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

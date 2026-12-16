@@ -3,6 +3,8 @@ package de.peuqui.mundwerk
 import android.accessibilityservice.AccessibilityService
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.inputmethod.EditorInfo
 import android.view.accessibility.AccessibilityNodeInfo
 
 /** Writes a dictation at the cursor of the focused text field. `false`: there is no field to write into. */
@@ -44,3 +46,26 @@ private fun AccessibilityService.replaceFieldText(text: String): Boolean {
 
 fun AccessibilityService.focusedTextField(): AccessibilityNodeInfo? =
     findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.takeIf { it.isEditable }
+
+/** Whether [pressEnter] works here: before Android 11 a service has no way to do it. */
+val canPressEnter: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+
+/** What the Enter key of a keyboard does in the focused field: its action (e.g. send), or a new line. */
+fun AccessibilityService.pressEnter() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val method = inputMethod ?: return
+        val connection = method.currentInputConnection ?: return
+        val options = method.currentInputEditorInfo?.imeOptions ?: return
+        val action = options and EditorInfo.IME_MASK_ACTION
+        val hasAction = options and EditorInfo.IME_FLAG_NO_ENTER_ACTION == 0 &&
+            action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED
+        if (hasAction) {
+            connection.performEditorAction(action)
+        } else {
+            connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
+            connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
+        }
+    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        focusedTextField()?.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
+    }
+}

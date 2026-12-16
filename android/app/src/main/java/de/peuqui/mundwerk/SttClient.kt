@@ -8,7 +8,6 @@ import java.util.UUID
 
 /** The header the STT-Suite reads its token from (not `Authorization`, which belongs to a reverse proxy). */
 private const val TOKEN_HEADER = "X-STT-Suite-Token"
-private const val CONNECT_TIMEOUT_MS = 2_000
 
 class Unreachable(reasons: List<String>) : IOException(reasons.joinToString("; "))
 
@@ -21,6 +20,7 @@ class SttClient(
     private val token: String,
     private val device: Device,
     private val language: String,
+    private val connectTimeoutMs: Int,
 ) {
     /** `POST /transcribe`: the text of one recording (a whole WAV file). */
     fun transcribe(wav: ByteArray): String {
@@ -64,7 +64,7 @@ class SttClient(
         val reasons = mutableListOf<String>()
         for (server in servers) {
             val connection = URL(server.trimEnd('/') + path).openConnection() as HttpURLConnection
-            connection.connectTimeout = CONNECT_TIMEOUT_MS
+            connection.connectTimeout = connectTimeoutMs
             if (token.isNotEmpty()) connection.setRequestProperty(TOKEN_HEADER, token)
             prepare(connection)
             try {

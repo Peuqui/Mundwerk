@@ -6,6 +6,26 @@ import android.content.SharedPreferences
 /** Where the STT-Suite transcribes (its `device` field). */
 enum class Device(val field: String) { AUTO("auto"), CUDA("cuda"), CPU("cpu") }
 
+/** The kind of the tones: with reverb, or short sine tones. */
+enum class ToneStyle { RICH, SINE }
+
+/** A whole-number setting; the defaults are those of the Windows app (default_config.toml). */
+enum class NumberSetting(val key: String, val default: Int) {
+    MAX_DURATION_S("max_duration_s", 0),
+    STOP_AFTER_SILENCE_S("stop_after_silence_s", 0),
+    SILENCE_LEVEL_PERCENT("silence_level_percent", 1),
+    VOLUME_PERCENT("volume_percent", 60),
+    HISTORY_SIZE("history_size", 50),
+    CONNECT_TIMEOUT_MS("connect_timeout_ms", 1500),
+}
+
+/** A switch of the settings. */
+enum class Flag(val key: String, val default: Boolean) {
+    KEYBOARD_HIDDEN("keyboard_hidden", true),
+    TONES("tones", true),
+    PRESS_ENTER("press_enter", false),
+}
+
 /** The settings, stored in the app's private preferences. */
 class Settings(context: Context) {
     private val preferences: SharedPreferences = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
@@ -26,9 +46,17 @@ class Settings(context: Context) {
         get() = Device.valueOf(text("device", Device.AUTO.name))
         set(value) = put("device", value.name)
 
-    var keyboardHidden: Boolean
-        get() = preferences.getBoolean("keyboard_hidden", true)
-        set(value) = preferences.edit().putBoolean("keyboard_hidden", value).apply()
+    var toneStyle: ToneStyle
+        get() = ToneStyle.valueOf(text("tone_style", ToneStyle.RICH.name))
+        set(value) = put("tone_style", value.name)
+
+    operator fun get(number: NumberSetting): Int = preferences.getInt(number.key, number.default)
+
+    operator fun set(number: NumberSetting, value: Int) = preferences.edit().putInt(number.key, value).apply()
+
+    operator fun get(flag: Flag): Boolean = preferences.getBoolean(flag.key, flag.default)
+
+    operator fun set(flag: Flag, value: Boolean) = preferences.edit().putBoolean(flag.key, value).apply()
 
     /** Where the user dragged the button to, in pixels from the top left. */
     var bubblePosition: Pair<Int, Int>?

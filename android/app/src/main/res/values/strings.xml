@@ -17,4 +17,20 @@
     <string name="error_microphone">The microphone cannot be opened</string>
     <string name="error_unreachable">No STT-Suite reachable: %1$s</string>
     <string name="error_not_inserted">No text field, not inserted: %1$s</string>
+    <string name="cancel">Cancel the recording</string>
+    <string name="connect_timeout_ms">If an address does not answer, try the next after (ms; 1500 = 1.5 s)</string>
+    <string name="max_duration_s">Longest recording (s, 0 = no limit)</string>
+    <string name="stop_after_silence_s">Stop after silence (s, 0 = never)</string>
+    <string name="silence_level_percent">Counts as silence below (% of full scale)</string>
+    <string name="tones">Tones at start, end and cancel</string>
+    <string name="volume_percent">Volume of the tones (%, of the media volume)</string>
+    <string name="press_enter">Press Enter after the text (sends a chat message at once)</string>
+    <string name="press_enter_unavailable">Enter needs Android 11 or newer.</string>
+    <string name="history">History (tap to copy)</string>
+    <string name="copied">Copied</string>
+    <string name="history_entry" translatable="false">%1$s\n%2$s</string>
+    <string name="history_size">Dictations kept in the history (0 = none)</string>
+    <string name="tone_style">Kind of tones</string>
+    <string name="tone_style_rich">Rich (with reverb)</string>
+    <string name="tone_style_sine">Sine (short)</string>
 </resources>

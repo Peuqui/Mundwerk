@@ -11,17 +11,19 @@ import android.view.WindowManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.ImageView
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /** The size of the floating window, as bubble.css lays it out. */
 private const val BUBBLE_DP = 64
+private const val CANCEL_DP = 40
 
 enum class Phase { READY, LISTENING, TRANSCRIBING }
 
 /**
  * The floating dictation button: the STT-Suite's badge in a small window over all apps. A tap and a long press are
- * reported; dragging moves it.
+ * reported; dragging moves it. While it listens, a small cross beside it cancels the recording.
  */
 @SuppressLint("ClickableViewAccessibility", "SetJavaScriptEnabled", "ViewConstructor")
 class Bubble(
@@ -29,6 +31,7 @@ class Bubble(
     private val settings: Settings,
     private val onTap: () -> Unit,
     private val onLongPress: () -> Unit,
+    private val onCancel: () -> Unit,
 ) : FrameLayout(context) {
     private val windows = context.getSystemService(WindowManager::class.java)
     private val size = (BUBBLE_DP * resources.displayMetrics.density).roundToInt()
@@ -51,6 +54,21 @@ class Bubble(
         x = startX
         y = startY
     }
+
+    private val cancelSize = (CANCEL_DP * resources.displayMetrics.density).roundToInt()
+    private val cancel = ImageView(context).apply {
+        contentDescription = context.getString(R.string.cancel)
+        setImageResource(R.drawable.cancel)
+        setOnClickListener { onCancel() }
+    }
+    private val cancelLayout = WindowManager.LayoutParams(
+        cancelSize,
+        cancelSize,
+        WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+        PixelFormat.TRANSLUCENT,
+    ).apply { gravity = Gravity.TOP or Gravity.START }
+    private var cancelShown = false
 
     private var downX = 0f
     private var downY = 0f
@@ -86,13 +104,29 @@ class Bubble(
 
     fun hide() {
         if (!shown) return
+        showCancel(false)
         windows.removeView(this)
         shown = false
     }
 
     fun setPhase(value: Phase) {
         phase = value
+        showCancel(shown && value == Phase.LISTENING)
         render()
+    }
+
+    private fun showCancel(wanted: Boolean) {
+        if (wanted) placeCancel()
+        if (wanted == cancelShown) return
+        if (wanted) windows.addView(cancel, cancelLayout) else windows.removeView(cancel)
+        cancelShown = wanted
+    }
+
+    // Beside the button, on the side with room, level with its middle.
+    private fun placeCancel() {
+        val left = layout.x > resources.displayMetrics.widthPixels / 2
+        cancelLayout.x = if (left) layout.x - cancelSize else layout.x + size
+        cancelLayout.y = layout.y + (size - cancelSize) / 2
     }
 
     fun setGpu(value: Boolean) {
@@ -129,6 +163,10 @@ class Bubble(
                     layout.x = startX + dx.roundToInt()
                     layout.y = startY + dy.roundToInt()
                     windows.updateViewLayout(this, layout)
+                    if (cancelShown) {
+                        placeCancel()
+                        windows.updateViewLayout(cancel, cancelLayout)
+                    }
                 }
             }
             MotionEvent.ACTION_UP -> {

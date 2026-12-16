@@ -17,4 +17,19 @@
     <string name="error_microphone">Das Mikrofon lässt sich nicht öffnen</string>
     <string name="error_unreachable">Keine STT-Suite erreichbar: %1$s</string>
     <string name="error_not_inserted">Kein Textfeld, nicht eingefügt: %1$s</string>
+    <string name="cancel">Aufnahme abbrechen</string>
+    <string name="connect_timeout_ms">Antwortet eine Adresse nicht, nach dieser Zeit die nächste versuchen (ms; 1500 = 1,5 s)</string>
+    <string name="max_duration_s">Längste Aufnahme (s, 0 = unbegrenzt)</string>
+    <string name="stop_after_silence_s">Nach Stille beenden (s, 0 = nie)</string>
+    <string name="silence_level_percent">Als Stille gilt unter (% der Vollaussteuerung)</string>
+    <string name="tones">Töne bei Start, Ende und Abbruch</string>
+    <string name="volume_percent">Lautstärke der Töne (%, von der Medienlautstärke)</string>
+    <string name="press_enter">Nach dem Text Enter drücken (schickt im Chat sofort ab)</string>
+    <string name="press_enter_unavailable">Enter geht erst ab Android 11.</string>
+    <string name="history">Verlauf (Antippen kopiert)</string>
+    <string name="copied">Kopiert</string>
+    <string name="history_size">Diktate im Verlauf (0 = keine)</string>
+    <string name="tone_style">Art der Töne</string>
+    <string name="tone_style_rich">Klangvoll (mit Nachhall)</string>
+    <string name="tone_style_sine">Sinus (kurz)</string>
 </resources>

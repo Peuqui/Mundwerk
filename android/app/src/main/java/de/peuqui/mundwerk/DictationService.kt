@@ -1,6 +1,8 @@
 package de.peuqui.mundwerk
 
 import android.accessibilityservice.AccessibilityService
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -11,11 +13,19 @@ import java.util.concurrent.Executors
  * Shows the dictation button while a text field has the focus: tap to record, tap again to have the STT-Suite
  * transcribe and write the text at the cursor; a long press brings or hides the keyboard.
  */
+private const val TICK_MS = 100L
+
 class DictationService : AccessibilityService() {
     private lateinit var settings: Settings
     private lateinit var bubble: Bubble
     private val network = Executors.newSingleThreadExecutor()
+    private lateinit var tones: Tones
+    private lateinit var history: HistoryStore
+    private val main = Handler(Looper.getMainLooper())
+    private val watchLimits = Runnable(::checkLimits)
     private var recorder: Recorder? = null
+    // The start tone plays; the microphone opens after it.
+    private var starting = false
     private var transcribing = false
 
     private var fieldActive = false
@@ -25,7 +35,9 @@ class DictationService : AccessibilityService() {
 
     override fun onServiceConnected() {
         settings = Settings(this)
-        bubble = Bubble(this, settings, ::toggleRecording, ::toggleKeyboard)
+        tones = Tones(this, settings)
+        history = HistoryStore(this)
+        bubble = Bubble(this, settings, ::toggleRecording, ::toggleKeyboard, ::cancelRecording)
         update()
     }
 
@@ -34,6 +46,7 @@ class DictationService : AccessibilityService() {
     override fun onInterrupt() {}
 
     override fun onDestroy() {
+        main.removeCallbacks(watchLimits)
         recorder?.stop()
         bubble.hide()
         network.shutdown()
@@ -42,7 +55,7 @@ class DictationService : AccessibilityService() {
 
     private fun update() {
         fieldActive = focusedTextField() != null
-        val wanted = fieldActive || recorder != null || transcribing
+        val wanted = fieldActive || starting || recorder != null || transcribing
         if (!wanted) keyboardToggled = false
         applyKeyboardMode()
         if (wanted == bubble.shown) return
@@ -56,7 +69,7 @@ class DictationService : AccessibilityService() {
 
     private fun applyKeyboardMode() {
         // Without a field there is no button, so the keyboard must not be held down either.
-        val hidden = fieldActive && settings.keyboardHidden != keyboardToggled
+        val hidden = fieldActive && settings[Flag.KEYBOARD_HIDDEN] != keyboardToggled
         softKeyboardController.showMode = if (hidden) SHOW_MODE_HIDDEN else SHOW_MODE_AUTO
     }
 
@@ -70,23 +83,66 @@ class DictationService : AccessibilityService() {
     }
 
     private fun toggleRecording() {
-        if (transcribing) return
-        val running = recorder
-        if (running == null) {
-            startRecording()
-        } else {
-            recorder = null
-            transcribe(running.stop())
-        }
+        if (transcribing || starting) return
+        if (recorder == null) startRecording() else finishRecording()
     }
 
     private fun startRecording() {
         if (settings.servers.isEmpty()) return tell(getString(R.string.error_no_server))
-        recorder = Recorder.start() ?: return tell(getString(R.string.error_microphone))
+        starting = true
         bubble.setPhase(Phase.LISTENING)
+        tones.playStart(::openMicrophone)
     }
 
-    private fun client() = SttClient(settings.servers, settings.token, settings.device, settings.language)
+    private fun openMicrophone() {
+        starting = false
+        recorder = Recorder.start(settings[NumberSetting.SILENCE_LEVEL_PERCENT] / 100.0)
+        if (recorder != null) {
+            main.postDelayed(watchLimits, TICK_MS)
+            return
+        }
+        bubble.setPhase(Phase.READY)
+        tell(getString(R.string.error_microphone))
+        update()
+    }
+
+    /** A recording ends by itself after the set duration or silence (0 = never) and is transcribed as usual. */
+    private fun checkLimits() {
+        val running = recorder ?: return
+        val longest = settings[NumberSetting.MAX_DURATION_S] * 1000L
+        val silence = settings[NumberSetting.STOP_AFTER_SILENCE_S] * 1000L
+        if ((longest > 0 && running.durationMillis >= longest) || (silence > 0 && running.silentMillis >= silence)) {
+            finishRecording()
+        } else {
+            main.postDelayed(watchLimits, TICK_MS)
+        }
+    }
+
+    /** End the recording; `null` when the microphone was not open yet. */
+    private fun closeMicrophone(): ByteArray? {
+        main.removeCallbacks(watchLimits)
+        val running = recorder ?: return null
+        recorder = null
+        return running.stop()
+    }
+
+    private fun finishRecording() {
+        val wav = closeMicrophone() ?: return
+        tones.playStop()
+        transcribe(wav)
+    }
+
+    private fun cancelRecording() {
+        closeMicrophone()
+        starting = false
+        tones.playCancel()
+        bubble.setPhase(Phase.READY)
+        update()
+    }
+
+    private fun client() = SttClient(
+        settings.servers, settings.token, settings.device, settings.language, settings[NumberSetting.CONNECT_TIMEOUT_MS],
+    )
 
     private fun transcribe(wav: ByteArray) {
         transcribing = true
@@ -105,7 +161,10 @@ class DictationService : AccessibilityService() {
     }
 
     private fun insert(text: String) {
-        if (text.isNotEmpty() && !writeAtCursor(text)) tell(getString(R.string.error_not_inserted, text))
+        if (text.isEmpty()) return
+        history.add(text, settings[NumberSetting.HISTORY_SIZE])
+        if (!writeAtCursor(text)) return tell(getString(R.string.error_not_inserted, text))
+        if (settings[Flag.PRESS_ENTER]) pressEnter()
     }
 
     private fun report(error: Throwable) {

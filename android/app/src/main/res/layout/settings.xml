@@ -30,8 +30,34 @@
             <Spinner android:id="@+id/device" style="@style/Field" />
 
             <Switch android:id="@+id/keyboard_hidden" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/keyboard_hidden" />
+            <TextView style="@style/Label" android:labelFor="@+id/connect_timeout_ms" android:text="@string/connect_timeout_ms" />
+            <EditText android:id="@id/connect_timeout_ms" style="@style/Field" android:importantForAutofill="no" android:inputType="number" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Label" android:labelFor="@+id/max_duration_s" android:text="@string/max_duration_s" />
+            <EditText android:id="@id/max_duration_s" style="@style/Field" android:importantForAutofill="no" android:inputType="number" />
+            <TextView style="@style/Label" android:labelFor="@+id/stop_after_silence_s" android:text="@string/stop_after_silence_s" />
+            <EditText android:id="@id/stop_after_silence_s" style="@style/Field" android:importantForAutofill="no" android:inputType="number" />
+            <TextView style="@style/Label" android:labelFor="@+id/silence_level_percent" android:text="@string/silence_level_percent" />
+            <EditText android:id="@id/silence_level_percent" style="@style/Field" android:importantForAutofill="no" android:inputType="number" />
+            <Switch android:id="@+id/tones" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/tones" />
+            <TextView style="@style/Label" android:text="@string/tone_style" />
+            <Spinner android:id="@+id/tone_style" style="@style/Field" />
+
+            <TextView style="@style/Label" android:labelFor="@+id/volume_percent" android:text="@string/volume_percent" />
+            <EditText android:id="@id/volume_percent" style="@style/Field" android:importantForAutofill="no" android:inputType="number" />
+            <Switch android:id="@+id/press_enter" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/press_enter" />
+            <TextView android:id="@+id/press_enter_unavailable" style="@style/Label" android:text="@string/press_enter_unavailable" android:visibility="gone" />
+            <TextView style="@style/Label" android:labelFor="@+id/history_size" android:text="@string/history_size" />
+            <EditText android:id="@id/history_size" style="@style/Field" android:importantForAutofill="no" android:inputType="number" />
         </LinearLayout>
 
         <Button android:id="@+id/save" style="@style/PrimaryButton" android:text="@string/save" />
+
+        <LinearLayout style="@style/Card" android:layout_marginTop="12dp">
+            <TextView style="@style/Label" android:text="@string/history" />
+            <LinearLayout android:id="@+id/history" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

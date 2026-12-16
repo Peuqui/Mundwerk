@@ -14,4 +14,6 @@
     <color name="accent_success">#3fb950</color>
     <!-- The badge face of the STT-Suite's badge.css (badge-face): under the badge in the app icon. -->
     <color name="badge_face">#0f172b</color>
+    <color name="danger">#ef1c3f</color>
+    <color name="cancel_face">#000000</color>
 </resources>
