@@ -181,10 +181,15 @@ MUNDWERK_LIVE_URL=http://127.0.0.1:5080 MUNDWERK_LIVE_TOKEN_FILE=~/.config/stt-s
   Englisch; ein Test prüft, dass beide Sprachen dieselben Schlüssel haben und jeder benutzte Schlüssel existiert. Eine
   weitere Sprache ist ein weiterer Block in dieser Datei.
 
+## Android
+
+Ein schwebender Diktier-Knopf für Android, mit der eigenen STT-Suite hinter einem Reverse-Proxy mit HTTPS:
+[Download und Installation](android/README.de.md).
+
 ## Ideen
 
 - [Mundwerk auf Android](docs/android.de.md): eine Spracheingabe-Tastatur oder eine schwebende Blase, mit der eigenen
-  STT-Suite statt Gboard. Die Blase gibt es als erste Fassung unter [android/](android/README.de.md).
+  STT-Suite statt Gboard. Die Blase ist gebaut: siehe [Mundwerk für Android](android/README.de.md).
 
 ## Star History
 

@@ -174,10 +174,15 @@ MUNDWERK_LIVE_URL=http://127.0.0.1:5080 MUNDWERK_LIVE_TOKEN_FILE=~/.config/stt-s
   English; a test checks that both languages have the same keys and that every key in use exists. Another language is
   another block in that file.
 
+## Android
+
+A floating dictation button for Android, with your own STT-Suite behind a reverse proxy with HTTPS:
+[download and installation](android/README.md).
+
 ## Ideas
 
 - [Mundwerk on Android](docs/android.de.md) (German): a voice input keyboard or a floating bubble, with one's own
-  STT-Suite instead of Gboard's. A first version of the bubble is in [android/](android/README.de.md).
+  STT-Suite instead of Gboard's. The bubble is built: see [Mundwerk for Android](android/README.md).
 
 ## Star History
 

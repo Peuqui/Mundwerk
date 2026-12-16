@@ -1,6 +1,12 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application") version "9.5.3"
 }
+
+// The release key stays outside the repository; without it the release APK is built unsigned.
+val signingFile = file("${System.getProperty("user.home")}/.config/mundwerk-android/signing.properties")
+val signing = Properties().apply { if (signingFile.isFile) signingFile.inputStream().use(::load) }
 
 android {
     namespace = "de.peuqui.mundwerk"
@@ -10,8 +16,18 @@ android {
         applicationId = "de.peuqui.mundwerk"
         minSdk = 29
         targetSdk = 37
-        versionCode = 10
-        versionName = "0.2.4"
+        versionCode = 11
+        versionName = "0.3.0"
+    }
+
+    if (signingFile.isFile) {
+        val release = signingConfigs.create("release") {
+            storeFile = file(signing.getProperty("storeFile"))
+            storePassword = signing.getProperty("storePassword")
+            keyAlias = signing.getProperty("keyAlias")
+            keyPassword = signing.getProperty("storePassword")
+        }
+        buildTypes.getByName("release").signingConfig = release
     }
 
     // The tones are the Windows app's files.
