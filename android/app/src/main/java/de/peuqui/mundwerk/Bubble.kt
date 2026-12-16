@@ -16,7 +16,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /** The size of the floating window, as bubble.css lays it out. */
-private const val BUBBLE_DP = 64
+private const val BUBBLE_DP = 40
 private const val CANCEL_DP = 40
 
 enum class Phase { READY, LISTENING, TRANSCRIBING }

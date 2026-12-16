@@ -10,8 +10,8 @@ android {
         applicationId = "de.peuqui.mundwerk"
         minSdk = 29
         targetSdk = 37
-        versionCode = 9
-        versionName = "0.2.3"
+        versionCode = 10
+        versionName = "0.2.4"
     }
 
     // The tones are the Windows app's files.
