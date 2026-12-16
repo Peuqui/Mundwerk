@@ -49,7 +49,8 @@ class SettingsActivity : Activity() {
         ).mapValues { findViewById<Switch>(it.value) }
         device.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, Device.entries.map { it.field })
 
-        val locale = resources.configuration.locales[0]
+        // The language of the texts shown, which is not the phone's when the app has no texts in that one.
+        val locale = Locale.forLanguageTag(getString(R.string.text_language))
         fun nameOf(code: String) = if (code == "auto") {
             getString(R.string.language_auto)
         } else {

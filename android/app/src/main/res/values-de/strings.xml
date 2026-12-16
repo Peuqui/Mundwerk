@@ -35,4 +35,6 @@
     <string name="ui_language">Sprache der App</string>
     <string name="ui_language_system">Sprache des Handys</string>
     <string name="language_auto">Automatisch erkennen</string>
+    <!-- The language these texts are written in. -->
+    <string name="text_language">de</string>
 </resources>

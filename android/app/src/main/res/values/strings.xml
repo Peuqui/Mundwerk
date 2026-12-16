@@ -36,4 +36,6 @@
     <string name="ui_language">App language</string>
     <string name="ui_language_system">System language</string>
     <string name="language_auto">Detect automatically</string>
+    <!-- The language these texts are written in. -->
+    <string name="text_language">en</string>
 </resources>
