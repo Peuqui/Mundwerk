@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mundwerk</string>
+    <string name="service_description">Shows a dictation button while a text field is active, records what you say, has your STT-Suite transcribe it and writes the text into the field. For that it reads which field has the focus and the text in it.</string>
+    <string name="servers">STT-Suite addresses (one per line, tried in this order)</string>
+    <string name="token">Token</string>
+    <string name="language">Language (as the STT-Suite takes it, e.g. de)</string>
+    <string name="device">Transcribe on</string>
+    <string name="keyboard_hidden">Show only the button, no keyboard (long press on the button brings it)</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="allow_microphone">Allow the microphone</string>
+    <string name="open_accessibility">Switch the service on (accessibility settings)</string>
+    <string name="state_microphone_missing">Microphone: not allowed yet</string>
+    <string name="state_microphone_ok">Microphone: allowed</string>
+    <string name="error_no_server">No STT-Suite address set</string>
+    <string name="error_microphone">The microphone cannot be opened</string>
+    <string name="error_unreachable">No STT-Suite reachable: %1$s</string>
+    <string name="error_not_inserted">No text field, not inserted: %1$s</string>
+</resources>

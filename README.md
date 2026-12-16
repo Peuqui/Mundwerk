@@ -177,7 +177,7 @@ MUNDWERK_LIVE_URL=http://127.0.0.1:5080 MUNDWERK_LIVE_TOKEN_FILE=~/.config/stt-s
 ## Ideas
 
 - [Mundwerk on Android](docs/android.de.md) (German): a voice input keyboard or a floating bubble, with one's own
-  STT-Suite instead of Gboard's. A discussion, no code yet.
+  STT-Suite instead of Gboard's. A first version of the bubble is in [android/](android/README.de.md).
 
 ## Star History
 

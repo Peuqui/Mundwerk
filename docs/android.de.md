@@ -1,6 +1,7 @@
 # Idee: Mundwerk auf Android
 
-Stand: Diskussion, noch kein Code (16. Dezember 2026).
+Stand: Die Blase ist als erste Fassung gebaut ([android/](../android/README.de.md)), auf einem Handy mit Android 13 erprobt
+(16. Dezember 2026). Das Folgende ist die Diskussion davor.
 
 ## Entschieden bzw. vorgeschlagen (16. Dezember 2026)
 
@@ -103,4 +104,4 @@ nicht mitmacht.
   geht, hängt am Handy (Modell?).
 - Reicht zu Hause, oder soll es von Anfang an unterwegs gehen (dann zuerst der Proxy)?
 - Android Auto: gewünscht? Dann Weg 2 und seine Grenzen dort genauer ansehen.
-- Bauen: JDK 17 und das Android-SDK, Gradle kommt mit dem App-Projekt.
+- Bauen: JDK 17 und das Android-SDK (Plattform 37), Gradle über den Wrapper.

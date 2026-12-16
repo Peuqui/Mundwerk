@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout style="@style/Card">
+            <TextView android:id="@+id/microphone_state" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Button android:id="@+id/allow_microphone" style="@style/SoftButton" android:text="@string/allow_microphone" />
+            <Button android:id="@+id/open_accessibility" style="@style/SoftButton" android:text="@string/open_accessibility" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Label" android:labelFor="@+id/servers" android:text="@string/servers" />
+            <EditText android:id="@id/servers" style="@style/Field" android:importantForAutofill="no" android:inputType="textUri|textMultiLine" />
+
+            <TextView style="@style/Label" android:labelFor="@+id/token" android:text="@string/token" />
+            <EditText android:id="@id/token" style="@style/Field" android:importantForAutofill="no" android:inputType="textPassword" />
+
+            <TextView style="@style/Label" android:labelFor="@+id/language" android:text="@string/language" />
+            <EditText android:id="@id/language" style="@style/Field" android:importantForAutofill="no" android:inputType="text" />
+
+            <TextView style="@style/Label" android:text="@string/device" />
+            <Spinner android:id="@+id/device" style="@style/Field" />
+
+            <Switch android:id="@+id/keyboard_hidden" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/keyboard_hidden" />
+        </LinearLayout>
+
+        <Button android:id="@+id/save" style="@style/PrimaryButton" android:text="@string/save" />
+    </LinearLayout>
+</ScrollView>

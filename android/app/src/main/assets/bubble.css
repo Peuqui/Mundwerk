@@ -1,0 +1,7 @@
+/* The look and the phases of the badge are the STT-Suite's (dictation-badge.css). Here only how it sits in the
+   floating window, whose size is BUBBLE_DP in Bubble.kt. */
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+.dictation-mic { display: block; box-sizing: border-box; width: 64px; height: 64px; padding: 6px; }
+.dictation-badge { display: block; width: 52px; height: 52px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
+.dictation-badge.transcribing { filter: grayscale(1) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
+.dictation-gpu[hidden], .dictation-spinner[hidden] { display: none; }

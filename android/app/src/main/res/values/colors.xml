@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The values of AIfred's theme (aifred/theme.py, COLORS), the same names. -->
+<resources>
+    <color name="page_bg">#0d1117</color>
+    <color name="card_bg">#161b22</color>
+    <color name="input_bg">#21262d</color>
+    <color name="border">#30363d</color>
+    <color name="text_primary">#e6edf3</color>
+    <color name="text_secondary">#aaaaaa</color>
+    <color name="text_on_accent">#ffffff</color>
+    <color name="primary">#e67700</color>
+    <color name="primary_hover">#ff9500</color>
+    <color name="primary_bg">#26e67700</color>
+    <color name="accent_success">#3fb950</color>
+    <!-- The badge face of the STT-Suite's badge.css (badge-face): under the badge in the app icon. -->
+    <color name="badge_face">#0f172b</color>
+</resources>

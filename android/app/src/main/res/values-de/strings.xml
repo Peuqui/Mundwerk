@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mundwerk</string>
+    <string name="service_description">Zeigt einen Diktier-Knopf, solange ein Textfeld aktiv ist, nimmt auf, lässt deine STT-Suite transkribieren und schreibt den Text ins Feld. Dafür liest der Dienst, welches Feld den Fokus hat und welcher Text darin steht.</string>
+    <string name="servers">Adressen der STT-Suite (eine je Zeile, in dieser Reihenfolge)</string>
+    <string name="token">Token</string>
+    <string name="language">Sprache (wie die STT-Suite sie nimmt, z. B. de)</string>
+    <string name="device">Transkribieren auf</string>
+    <string name="keyboard_hidden">Nur den Knopf zeigen, keine Tastatur (langer Druck auf den Knopf holt sie)</string>
+    <string name="save">Speichern</string>
+    <string name="saved">Gespeichert</string>
+    <string name="allow_microphone">Mikrofon erlauben</string>
+    <string name="open_accessibility">Dienst einschalten (Bedienungshilfen)</string>
+    <string name="state_microphone_missing">Mikrofon: noch nicht erlaubt</string>
+    <string name="state_microphone_ok">Mikrofon: erlaubt</string>
+    <string name="error_no_server">Keine Adresse der STT-Suite eingetragen</string>
+    <string name="error_microphone">Das Mikrofon lässt sich nicht öffnen</string>
+    <string name="error_unreachable">Keine STT-Suite erreichbar: %1$s</string>
+    <string name="error_not_inserted">Kein Textfeld, nicht eingefügt: %1$s</string>
+</resources>
