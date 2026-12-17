@@ -31,7 +31,6 @@ class DictationService : AccessibilityService() {
     private var failed: ByteArray? = null
     private var unwritten: String? = null
 
-    private var fieldActive = false
 
     // Set by a long press: the keyboard is the other way round than set, until the field is left.
     private var keyboardToggled = false
@@ -50,6 +49,7 @@ class DictationService : AccessibilityService() {
 
     override fun onDestroy() {
         main.removeCallbacks(watchLimits)
+        softKeyboardController.showMode = SHOW_MODE_AUTO
         recorder?.stop()
         bubble.hide()
         network.shutdown()
@@ -57,7 +57,7 @@ class DictationService : AccessibilityService() {
     }
 
     private fun update() {
-        fieldActive = focusedTextField() != null
+        val fieldActive = focusedTextField() != null
         val wanted = fieldActive || starting || recorder != null || transcribing
         if (!wanted) keyboardToggled = false
         applyKeyboardMode()
@@ -71,8 +71,8 @@ class DictationService : AccessibilityService() {
     }
 
     private fun applyKeyboardMode() {
-        // Without a field there is no button, so the keyboard must not be held down either.
-        val hidden = fieldActive && settings[Flag.KEYBOARD_HIDDEN] != keyboardToggled
+        // Held down before a field is focused, not after: the keyboard would pop up first and be pulled away again.
+        val hidden = settings[Flag.KEYBOARD_HIDDEN] != keyboardToggled
         softKeyboardController.showMode = if (hidden) SHOW_MODE_HIDDEN else SHOW_MODE_AUTO
     }
 

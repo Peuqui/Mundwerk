@@ -87,7 +87,7 @@ error_shown_s = 6
 
 [history]
 # How many dictations the history keeps (tray menu: a click copies one).
-size = 50
+size = 10
 
 [system]
 # Start with the system.

@@ -18,7 +18,7 @@ enum class NumberSetting(val key: String, val default: Int) {
     STOP_AFTER_SILENCE_S("stop_after_silence_s", 0),
     SILENCE_LEVEL_PERCENT("silence_level_percent", 1),
     VOLUME_PERCENT("volume_percent", 60),
-    HISTORY_SIZE("history_size", 50),
+    HISTORY_SIZE("history_size", 10),
     CONNECT_TIMEOUT_MS("connect_timeout_ms", 1500),
 }
 
