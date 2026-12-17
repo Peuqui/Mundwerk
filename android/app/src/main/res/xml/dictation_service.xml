@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- flagInputMethodEditor (Android 13) lets the service write at the cursor; older versions ignore it.
-     canPerformGestures: the long press touches the field so that Chrome opens the keyboard. -->
+<!-- flagInputMethodEditor (Android 13) lets the service write at the cursor; older versions ignore it. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:accessibilityEventTypes="typeViewFocused|typeViewClicked|typeWindowStateChanged|typeWindowsChanged"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:accessibilityFlags="flagRetrieveInteractiveWindows|flagInputMethodEditor"
-    android:canPerformGestures="true"
     android:canRetrieveWindowContent="true"
     android:description="@string/service_description"
     android:settingsActivity="de.peuqui.mundwerk.SettingsActivity" />

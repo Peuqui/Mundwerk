@@ -18,7 +18,6 @@ import kotlin.math.roundToInt
 /** The size of the floating window, as bubble.css lays it out. */
 private const val BUBBLE_DP = 40
 private const val SIDE_DP = 40
-private const val LONG_PRESS_ALPHA = 0.5f
 
 enum class Phase { READY, LISTENING, TRANSCRIBING }
 
@@ -85,8 +84,6 @@ class Bubble(
     private var longPressed = false
     private val longPress = Runnable {
         longPressed = true
-        // A tablet may have no vibration motor: the dimmed button shows that the long press was recognised.
-        alpha = LONG_PRESS_ALPHA
         performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
     }
 
@@ -200,15 +197,11 @@ class Bubble(
             }
             MotionEvent.ACTION_UP -> {
                 removeCallbacks(longPress)
-                alpha = 1f
                 if (dragging) settings.bubblePosition = layout.x to layout.y
                 else if (longPressed) onLongPress()
                 else onTap()
             }
-            MotionEvent.ACTION_CANCEL -> {
-                removeCallbacks(longPress)
-                alpha = 1f
-            }
+            MotionEvent.ACTION_CANCEL -> removeCallbacks(longPress)
         }
         return true
     }
