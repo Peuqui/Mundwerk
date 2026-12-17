@@ -46,9 +46,12 @@ class Bubble(
     private val slop = ViewConfiguration.get(context).scaledTouchSlop
     private val page = WebView(context)
 
-    // Where the user left the badge; it sits above the keyboard while that would cover it.
+    // Where the user left the badge; it keeps its place relative to the text field (the page may move it
+    // when the keyboard opens) and sits above the keyboard while that would cover it.
     private var restY = 0
     private var keyboardTop: Int? = null
+    private var fieldTop: Int? = null
+    private var fieldOffset: Int? = settings.bubbleFieldOffset
     // How far the window's y is from the screen's (the status bar, if the overlay is laid out below it).
     private var screenOffsetY = 0
 
@@ -134,15 +137,21 @@ class Bubble(
         render()
     }
 
-    /** The top edge of the keyboard on the screen, `null` without one. */
-    fun setKeyboardTop(value: Int?) {
-        keyboardTop = value
+    /** The top edges of the keyboard and of the focused text field on the screen, `null` without one. */
+    fun setScreenContext(keyboardTop: Int?, fieldTop: Int?) {
+        this.keyboardTop = keyboardTop
+        this.fieldTop = fieldTop
         keepAboveKeyboard()
     }
 
     private fun keepAboveKeyboard() {
-        val top = keyboardTop.takeIf { settings[Flag.AVOID_KEYBOARD] }
-        val wanted = if (top != null && restY + screenOffsetY + size > top) top - screenOffsetY - size else restY
+        val avoid = settings[Flag.AVOID_KEYBOARD]
+        val field = fieldTop.takeIf { avoid }
+        val offset = fieldOffset
+        val rest = if (field != null && offset != null) field + offset - screenOffsetY else restY
+        val top = keyboardTop.takeIf { avoid }
+        val above = if (top != null && rest + screenOffsetY + size > top) top - screenOffsetY - size else rest
+        val wanted = above.coerceAtLeast(0)
         if (wanted == layout.y) return
         layout.y = wanted
         if (!shown) return
@@ -218,6 +227,7 @@ class Bubble(
                     layout.x = startX + dx.roundToInt()
                     layout.y = startY + dy.roundToInt()
                     restY = layout.y
+                    fieldOffset = fieldTop?.let { layout.y + screenOffsetY - it }
                     windows.updateViewLayout(this, layout)
                     if (sideShown) {
                         placeSide()
@@ -227,7 +237,10 @@ class Bubble(
             }
             MotionEvent.ACTION_UP -> {
                 removeCallbacks(longPress)
-                if (dragging) settings.bubblePosition = layout.x to layout.y
+                if (dragging) {
+                    settings.bubblePosition = layout.x to layout.y
+                    settings.bubbleFieldOffset = fieldOffset
+                }
                 else if (!longPressed) onTap()
             }
             MotionEvent.ACTION_CANCEL -> removeCallbacks(longPress)

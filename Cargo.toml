@@ -6,7 +6,7 @@ default-members = ["crates/mundwerk-core"]
 
 # The one version of Mundwerk: the Windows app, the Android app (android/app/build.gradle.kts reads it) and the pages.
 [workspace.package]
-version = "0.5.0"
+version = "0.5.1"
 edition = "2021"
 license = "PolyForm-Noncommercial-1.0.0"
 authors = ["Peuqui"]

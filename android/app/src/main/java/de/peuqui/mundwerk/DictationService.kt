@@ -59,8 +59,9 @@ class DictationService : AccessibilityService() {
     }
 
     private fun update() {
-        fieldActive = focusedTextField() != null
-        bubble.setKeyboardTop(keyboardTop())
+        val field = focusedTextField()
+        fieldActive = field != null
+        bubble.setScreenContext(keyboardTop(), field?.let(::top))
         val wanted = fieldActive || starting || recorder != null || transcribing
         if (!wanted) keyboardToggled = false
         applyKeyboardMode()
@@ -72,6 +73,8 @@ class DictationService : AccessibilityService() {
             bubble.hide()
         }
     }
+
+    private fun top(node: AccessibilityNodeInfo): Int = Rect().also(node::getBoundsInScreen).top
 
     private fun keyboardTop(): Int? {
         val keyboard = windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD } ?: return null

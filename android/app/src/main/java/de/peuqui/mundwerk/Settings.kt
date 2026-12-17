@@ -75,6 +75,15 @@ class Settings(context: Context) {
             preferences.edit().putInt("x", x).putInt("y", y).apply()
         }
 
+    /** Where the button's top edge lay relative to the top of the text field when the user left it; `null`: not anchored. */
+    var bubbleFieldOffset: Int?
+        get() = if (preferences.contains("field_offset")) preferences.getInt("field_offset", 0) else null
+        set(value) {
+            val editor = preferences.edit()
+            if (value == null) editor.remove("field_offset") else editor.putInt("field_offset", value)
+            editor.apply()
+        }
+
     private fun text(key: String, default: String): String = preferences.getString(key, default) ?: default
 
     private fun put(key: String, value: String) = preferences.edit().putString(key, value).apply()
