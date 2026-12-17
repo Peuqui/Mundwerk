@@ -2759,7 +2759,7 @@ dependencies = [
 
 [[package]]
 name = "mundwerk"
-version = "0.5.9"
+version = "0.5.10"
 dependencies = [
  "active-win-pos-rs",
  "arboard",
@@ -2784,7 +2784,7 @@ dependencies = [
 
 [[package]]
 name = "mundwerk-core"
-version = "0.5.9"
+version = "0.5.10"
 dependencies = [
  "hound",
  "regex",

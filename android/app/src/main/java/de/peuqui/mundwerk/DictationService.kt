@@ -1,10 +1,14 @@
 package de.peuqui.mundwerk
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
 import android.accessibilityservice.InputMethod
 import android.annotation.SuppressLint
 import android.annotation.TargetApi
+import android.graphics.Path
+import android.graphics.Rect
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.InputType
@@ -20,6 +24,7 @@ import java.util.concurrent.Executors
  * transcribe and write the text at the cursor; a long press brings or hides the keyboard.
  */
 private const val TICK_MS = 100L
+private const val TAP_MS = 50L
 
 class DictationService : AccessibilityService() {
     private lateinit var settings: Settings
@@ -103,9 +108,29 @@ class DictationService : AccessibilityService() {
         keyboardToggled = !keyboardToggled
         applyKeyboardMode()
         // A keyboard that was held down comes up only when the field is tapped again.
-        if (softKeyboardController.showMode == SHOW_MODE_AUTO) {
-            focusedTextField()?.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-        }
+        if (softKeyboardController.showMode == SHOW_MODE_AUTO) focusedTextField()?.let(::tap)
+    }
+
+    // A real touch, not ACTION_CLICK: Chrome (the terminal of a web app) opens the keyboard only for a touch.
+    // The touch also moves the cursor, so the cursor goes back to where it was.
+    private fun tap(field: AccessibilityNodeInfo) {
+        val bounds = Rect().also(field::getBoundsInScreen)
+        val start = field.textSelectionStart
+        val end = field.textSelectionEnd
+        val path = Path().apply { moveTo(bounds.exactCenterX(), bounds.exactCenterY()) }
+        val touch = GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, TAP_MS)).build()
+        dispatchGesture(touch, object : GestureResultCallback() {
+            override fun onCompleted(description: GestureDescription) {
+                if (start < 0 || end < 0) return
+                focusedTextField()?.performAction(
+                    AccessibilityNodeInfo.ACTION_SET_SELECTION,
+                    Bundle().apply {
+                        putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, start)
+                        putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, end)
+                    },
+                )
+            }
+        }, null)
     }
 
     private fun toggleRecording() {

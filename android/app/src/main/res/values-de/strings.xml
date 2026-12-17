@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Mundwerk</string>
-    <string name="service_description">Zeigt einen Diktier-Knopf, solange ein Textfeld aktiv ist, nimmt auf, lässt deine STT-Suite transkribieren und schreibt den Text ins Feld. Dafür liest der Dienst, welches Feld den Fokus hat und welcher Text darin steht.</string>
+    <string name="service_description">Zeigt einen Diktier-Knopf, solange ein Textfeld aktiv ist, nimmt auf, lässt deine STT-Suite transkribieren und schreibt den Text ins Feld. Dafür liest der Dienst, welches Feld den Fokus hat und welcher Text darin steht. Ein langer Druck auf den Knopf berührt das Feld, damit die Tastatur aufgeht.</string>
     <string name="servers">Adressen der STT-Suite (eine je Zeile, in dieser Reihenfolge)</string>
     <string name="token">Token</string>
     <string name="language">Diktiersprache</string>
