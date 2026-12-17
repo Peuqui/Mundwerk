@@ -40,6 +40,5 @@
     <string name="resend">Aufnahme erneut senden</string>
     <string name="insert_again">Text einfügen</string>
     <string name="error_resend_hint">%1$s\n↻ sendet die Aufnahme erneut.</string>
-    <string name="avoid_keyboard">Knopf über die Tastatur schieben, wenn sie sich über ihm öffnet</string>
     <string name="offer_waiting">Neben dem Knopf anbieten, eine Aufnahme erneut zu senden oder einen Text einzufügen</string>
 </resources>

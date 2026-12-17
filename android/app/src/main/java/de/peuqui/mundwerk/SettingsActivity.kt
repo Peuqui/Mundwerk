@@ -46,7 +46,6 @@ class SettingsActivity : Activity() {
             Flag.KEYBOARD_HIDDEN to R.id.keyboard_hidden,
             Flag.TONES to R.id.tones,
             Flag.PRESS_ENTER to R.id.press_enter,
-            Flag.AVOID_KEYBOARD to R.id.avoid_keyboard,
             Flag.OFFER_WAITING to R.id.offer_waiting,
         ).mapValues { findViewById<Switch>(it.value) }
         device.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, Device.entries.map { it.field })

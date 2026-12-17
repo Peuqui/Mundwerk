@@ -27,7 +27,6 @@ enum class Flag(val key: String, val default: Boolean) {
     KEYBOARD_HIDDEN("keyboard_hidden", true),
     TONES("tones", true),
     PRESS_ENTER("press_enter", false),
-    AVOID_KEYBOARD("avoid_keyboard", true),
     OFFER_WAITING("offer_waiting", true),
 }
 

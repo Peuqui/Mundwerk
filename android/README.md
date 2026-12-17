@@ -4,7 +4,7 @@
 
 A floating dictation button: it appears while a text field is active. A short press records, another press has your
 STT-Suite transcribe it and writes the text at the cursor. A long press brings or hides the keyboard; whether it shows up
-otherwise is a setting. The button can be dragged; if the keyboard opens over it, it moves above it and back afterwards (a setting). Start and end sound like in the Windows app (`assets/sounds/`, at the
+otherwise is a setting. The button can be dragged anywhere and stays where you leave it. Start and end sound like in the Windows app (`assets/sounds/`, at the
 media volume).
 
 While it records, a ✕ next to the button discards the recording. If the STT-Suite could not transcribe a recording,
