@@ -42,5 +42,6 @@
     <string name="resend">Send the recording again</string>
     <string name="insert_again">Insert the text</string>
     <string name="error_resend_hint">%1$s\nTap ↻ to send the recording again.</string>
+    <string name="always_show">Always show the button, also when no text field is recognized (for apps whose fields are not seen)</string>
     <string name="offer_waiting">Offer a button beside the badge for a recording to send again or a text to insert</string>
 </resources>

@@ -1,11 +1,16 @@
 package de.peuqui.mundwerk
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.InputMethod
+import android.annotation.TargetApi
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.text.InputType
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import java.util.concurrent.Executors
 
@@ -27,6 +32,8 @@ class DictationService : AccessibilityService() {
     // The start tone plays; the microphone opens after it.
     private var starting = false
     private var transcribing = false
+    // Android 13 on: a field has started input, as the keyboard is told. Firefox reports its fields only this way.
+    private var inputStarted = false
     // What a dictation left behind: a recording the STT-Suite did not transcribe, a text no field took.
     private var failed: ByteArray? = null
     private var unwritten: String? = null
@@ -43,6 +50,19 @@ class DictationService : AccessibilityService() {
         update()
     }
 
+    @TargetApi(Build.VERSION_CODES.TIRAMISU)
+    override fun onCreateInputMethod(): InputMethod = object : InputMethod(this) {
+        override fun onStartInput(attribute: EditorInfo, restarting: Boolean) {
+            inputStarted = attribute.inputType != InputType.TYPE_NULL
+            update()
+        }
+
+        override fun onFinishInput() {
+            inputStarted = false
+            update()
+        }
+    }
+
     override fun onAccessibilityEvent(event: AccessibilityEvent) = update()
 
     override fun onInterrupt() {}
@@ -57,8 +77,8 @@ class DictationService : AccessibilityService() {
     }
 
     private fun update() {
-        val fieldActive = focusedTextField() != null
-        val wanted = fieldActive || starting || recorder != null || transcribing
+        val fieldActive = inputStarted || focusedTextField() != null
+        val wanted = fieldActive || settings[Flag.ALWAYS_SHOW] || starting || recorder != null || transcribing
         if (!wanted) keyboardToggled = false
         applyKeyboardMode()
         if (wanted == bubble.shown) return

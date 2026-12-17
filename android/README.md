@@ -13,7 +13,7 @@ end after silence (off by default), tones (melodic or sine) and their volume, En
 the waiting time per address and the size of the history; the history is in the app, a tap copies an entry.
 
 State: early version, tried on a phone with Android 13: dictation and the long press for the keyboard. Android 10 has not
-been tried yet. Runs from Android 10; from Android 13 the app writes like a keyboard, below that it sets the whole text
+been tried yet. Runs from Android 10; from Android 13 the app writes like a keyboard and sees fields the keyboard is told about (Firefox), below that it sets the whole text
 of the field anew.
 
 The app's own texts are German or English: by default following the phone, or chosen in the app. The language you dictate
