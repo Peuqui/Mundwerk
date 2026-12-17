@@ -2,6 +2,7 @@ package de.peuqui.mundwerk
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.InputMethod
+import android.annotation.SuppressLint
 import android.annotation.TargetApi
 import android.os.Build
 import android.os.Handler
@@ -50,6 +51,8 @@ class DictationService : AccessibilityService() {
         update()
     }
 
+    // @TargetApi, not androidx's @RequiresApi: the app has no androidx dependency, and below Android 13 nothing calls this.
+    @SuppressLint("UseRequiresApi")
     @TargetApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreateInputMethod(): InputMethod = object : InputMethod(this) {
         override fun onStartInput(attribute: EditorInfo, restarting: Boolean) {
