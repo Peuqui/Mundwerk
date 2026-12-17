@@ -42,6 +42,6 @@
     <string name="resend">Send the recording again</string>
     <string name="insert_again">Insert the text</string>
     <string name="error_resend_hint">%1$s\nTap ↻ to send the recording again.</string>
-    <string name="avoid_keyboard">Keep the button at the same place relative to the text field and above the keyboard when it opens</string>
+    <string name="avoid_keyboard">Move the button above the keyboard when it opens over it</string>
     <string name="offer_waiting">Offer a button beside the badge for a recording to send again or a text to insert</string>
 </resources>

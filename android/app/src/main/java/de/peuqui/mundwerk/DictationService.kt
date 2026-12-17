@@ -59,9 +59,8 @@ class DictationService : AccessibilityService() {
     }
 
     private fun update() {
-        val field = focusedTextField()
-        fieldActive = field != null
-        bubble.setScreenContext(keyboardTop(), field?.let(::top))
+        fieldActive = focusedTextField() != null
+        bubble.setKeyboardTop(keyboardTop())
         val wanted = fieldActive || starting || recorder != null || transcribing
         if (!wanted) keyboardToggled = false
         applyKeyboardMode()
@@ -74,8 +73,6 @@ class DictationService : AccessibilityService() {
         }
     }
 
-    private fun top(node: AccessibilityNodeInfo): Int = Rect().also(node::getBoundsInScreen).top
-
     private fun keyboardTop(): Int? {
         val keyboard = windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD } ?: return null
         val bounds = Rect().also(keyboard::getBoundsInScreen)
@@ -85,9 +82,7 @@ class DictationService : AccessibilityService() {
     private fun applyKeyboardMode() {
         // Without a field there is no button, so the keyboard must not be held down either.
         val hidden = fieldActive && settings[Flag.KEYBOARD_HIDDEN] != keyboardToggled
-        val mode = if (hidden) SHOW_MODE_HIDDEN else SHOW_MODE_AUTO
-        // Content events come often now; setting the same mode again makes the keyboard flicker.
-        if (softKeyboardController.showMode != mode) softKeyboardController.showMode = mode
+        softKeyboardController.showMode = if (hidden) SHOW_MODE_HIDDEN else SHOW_MODE_AUTO
     }
 
     private fun toggleKeyboard() {

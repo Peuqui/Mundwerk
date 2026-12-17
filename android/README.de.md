@@ -4,7 +4,7 @@
 
 Ein schwebender Diktier-Knopf: Er erscheint, solange ein Textfeld aktiv ist. Kurzer Druck nimmt auf, erneuter Druck
 lässt die STT-Suite transkribieren und schreibt den Text an die Schreibmarke. Langer Druck holt oder versteckt die
-Tastatur; ob sie sonst erscheint, ist eine Einstellung. Der Knopf lässt sich verschieben; er bleibt am selben Platz relativ zum Textfeld, auch wenn die Seite bei geöffneter Tastatur nach oben rutscht, und weicht der Tastatur aus (einstellbar). Start und Ende klingen wie in der Windows-App (`assets/sounds/`, in der
+Tastatur; ob sie sonst erscheint, ist eine Einstellung. Der Knopf lässt sich verschieben; öffnet sich die Tastatur über ihm, rutscht er darüber und danach zurück (einstellbar). Start und Ende klingen wie in der Windows-App (`assets/sounds/`, in der
 Medienlautstärke).
 
 Während der Aufnahme steht neben dem Knopf ein ✕, das sie verwirft. Konnte die STT-Suite eine
