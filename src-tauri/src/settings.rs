@@ -78,6 +78,12 @@ pub fn load_settings(startup: State<'_, Startup>) -> Loaded {
 }
 
 /// The defaults, for a fresh start when the file cannot be used (the window asks first).
+/// The version of Mundwerk (Cargo.toml's, the one source).
+#[tauri::command]
+pub fn app_version() -> &'static str {
+    env!("CARGO_PKG_VERSION")
+}
+
 #[tauri::command]
 pub fn default_settings() -> Result<Config, String> {
     Config::parse(DEFAULT_CONFIG).map_err(|error| error.to_string())

@@ -146,7 +146,8 @@ PATH="/usr/lib/llvm-17/bin:$PATH" cargo xwin clippy --target x86_64-pc-windows-m
 cd src-tauri && PATH="/usr/lib/llvm-17/bin:$PATH" cargo tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc --no-bundle
 ```
 
-The result is `target/x86_64-pc-windows-msvc/release/mundwerk.exe`. An installer (leave out `--no-bundle`) also needs
+The result is `target/x86_64-pc-windows-msvc/release/mundwerk.exe`. The version of both apps is the one in the
+root `Cargo.toml` (`[workspace.package]`); the settings windows show it. An installer (leave out `--no-bundle`) also needs
 `nsis`. The logic has its tests on any machine:
 
 ```

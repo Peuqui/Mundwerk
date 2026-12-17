@@ -358,6 +358,7 @@ async function load() {
   await disarm()
   await loadTexts()
   translateStatic()
+  document.getElementById('version').textContent = `${t('app')} ${await invoke('app_version')}`
   const loaded = await invoke('load_settings')
   path = loaded.path
   microphones = await invoke('microphones').catch((error) => { say(`${t('settings.microphones_error')}: ${error}`, 'error'); return [] })

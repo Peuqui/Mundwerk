@@ -4,6 +4,10 @@ plugins {
     id("com.android.application") version "9.5.3"
 }
 
+// The one version of Mundwerk is the Windows app's (Cargo.toml); the version code counts it as major, minor, patch.
+val version = Regex("""(?m)^version = "(\d+)\.(\d+)\.(\d+)"""").find(file("../../Cargo.toml").readText())!!
+    .groupValues.drop(1).map(String::toInt)
+
 // The release key stays outside the repository; without it the release APK is built unsigned.
 val signingFile = file("${System.getProperty("user.home")}/.config/mundwerk-android/signing.properties")
 val signing = Properties().apply { if (signingFile.isFile) signingFile.inputStream().use(::load) }
@@ -16,8 +20,8 @@ android {
         applicationId = "de.peuqui.mundwerk"
         minSdk = 29
         targetSdk = 37
-        versionCode = 17
-        versionName = "0.4.2"
+        versionCode = version[0] * 10_000 + version[1] * 100 + version[2]
+        versionName = version.joinToString(".")
     }
 
     if (signingFile.isFile) {

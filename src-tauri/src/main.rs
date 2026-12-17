@@ -72,6 +72,7 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             settings::load_settings,
+            settings::app_version,
             settings::default_settings,
             settings::save_settings,
             settings::microphones,
@@ -98,6 +99,7 @@ fn main() {
 }
 
 fn setup(app: &AppHandle) -> Result<(), String> {
+    log::info!("Mundwerk {} starts", env!("CARGO_PKG_VERSION"));
     let folder = app.path().app_config_dir().map_err(|error| error.to_string())?;
     let config_path = folder.join(CONFIG_FILE);
     app.manage(Startup { config_path: config_path.clone() });

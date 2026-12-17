@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Mundwerk</string>
+    <string name="version" translatable="false">Mundwerk %1$s</string>
     <string name="service_description">Shows a dictation button while a text field is active, records what you say, has your STT-Suite transcribe it and writes the text into the field. For that it reads which field has the focus and the text in it.</string>
     <string name="servers">STT-Suite addresses (one per line, tried in this order)</string>
     <string name="token">Token</string>

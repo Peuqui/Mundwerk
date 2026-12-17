@@ -73,6 +73,8 @@ fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     let menu = Menu::with_items(
         app,
         &[
+            &MenuItem::new(app, format!("{} {}", texts::tr("app"), env!("CARGO_PKG_VERSION")), false, None::<&str>)?,
+            &PredefinedMenuItem::separator(app)?,
             &MenuItem::with_id(app, SETTINGS_ITEM, texts::tr("tray.settings"), true, None::<&str>)?,
             &CheckMenuItem::with_id(app, OVERLAY_ITEM, texts::tr("tray.overlay"), true, floating, None::<&str>)?,
             &history,

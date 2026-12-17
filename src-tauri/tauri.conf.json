@@ -1,7 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Mundwerk",
-  "version": "0.1.0",
   "identifier": "de.peuqui.mundwerk",
   "build": {
     "frontendDist": "../ui"

@@ -71,6 +71,9 @@ class SettingsActivity : Activity() {
         toneStyle.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, styles)
         toneStyle.setSelection(settings.toneStyle.ordinal)
 
+        findViewById<TextView>(R.id.version).text =
+            getString(R.string.version, packageManager.getPackageInfo(packageName, 0).versionName)
+
         servers.setText(settings.servers.joinToString("\n"))
         token.setText(settings.token)
         language.setSelection(DICTATION_LANGUAGES.indexOf(settings.language))
