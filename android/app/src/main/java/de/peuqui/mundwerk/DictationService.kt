@@ -85,7 +85,9 @@ class DictationService : AccessibilityService() {
     private fun applyKeyboardMode() {
         // Without a field there is no button, so the keyboard must not be held down either.
         val hidden = fieldActive && settings[Flag.KEYBOARD_HIDDEN] != keyboardToggled
-        softKeyboardController.showMode = if (hidden) SHOW_MODE_HIDDEN else SHOW_MODE_AUTO
+        val mode = if (hidden) SHOW_MODE_HIDDEN else SHOW_MODE_AUTO
+        // Content events come often now; setting the same mode again makes the keyboard flicker.
+        if (softKeyboardController.showMode != mode) softKeyboardController.showMode = mode
     }
 
     private fun toggleKeyboard() {
