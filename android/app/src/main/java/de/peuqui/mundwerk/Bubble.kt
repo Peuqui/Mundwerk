@@ -85,7 +85,6 @@ class Bubble(
     private val longPress = Runnable {
         longPressed = true
         performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
-        onLongPress()
     }
 
     init {
@@ -182,7 +181,7 @@ class Bubble(
             MotionEvent.ACTION_MOVE -> {
                 val dx = event.rawX - downX
                 val dy = event.rawY - downY
-                if (!dragging && !longPressed && (abs(dx) > slop || abs(dy) > slop)) {
+                if (!dragging && (abs(dx) > slop || abs(dy) > slop)) {
                     dragging = true
                     removeCallbacks(longPress)
                 }
@@ -199,7 +198,8 @@ class Bubble(
             MotionEvent.ACTION_UP -> {
                 removeCallbacks(longPress)
                 if (dragging) settings.bubblePosition = layout.x to layout.y
-                else if (!longPressed) onTap()
+                else if (longPressed) onLongPress()
+                else onTap()
             }
             MotionEvent.ACTION_CANCEL -> removeCallbacks(longPress)
         }

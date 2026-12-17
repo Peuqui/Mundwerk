@@ -3,7 +3,7 @@
 [Deutsch](README.de.md)
 
 A floating dictation button: it appears while a text field is active. A short press records, another press has your
-STT-Suite transcribe it and writes the text at the cursor. A long press brings or hides the keyboard; whether it shows up
+STT-Suite transcribe it and writes the text at the cursor. A long press (released without moving) brings or hides the keyboard; pressing long and then moving drags the button; whether it shows up
 otherwise is a setting. The button can be dragged anywhere and stays where you leave it. Start and end sound like in the Windows app (`assets/sounds/`, at the
 media volume).
 
