@@ -1,11 +1,13 @@
 package de.peuqui.mundwerk
 
 import android.accessibilityservice.AccessibilityService
+import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Toast
 import java.util.concurrent.Executors
 
@@ -58,6 +60,7 @@ class DictationService : AccessibilityService() {
 
     private fun update() {
         fieldActive = focusedTextField() != null
+        bubble.setKeyboardTop(keyboardTop())
         val wanted = fieldActive || starting || recorder != null || transcribing
         if (!wanted) keyboardToggled = false
         applyKeyboardMode()
@@ -68,6 +71,12 @@ class DictationService : AccessibilityService() {
         } else {
             bubble.hide()
         }
+    }
+
+    private fun keyboardTop(): Int? {
+        val keyboard = windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD } ?: return null
+        val bounds = Rect().also(keyboard::getBoundsInScreen)
+        return bounds.top.takeIf { !bounds.isEmpty }
     }
 
     private fun applyKeyboardMode() {
