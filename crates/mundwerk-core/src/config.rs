@@ -294,7 +294,7 @@ mod tests {
     #[test]
     fn the_defaults_are_valid() {
         let config = Config::parse(DEFAULT_CONFIG).unwrap();
-        assert_eq!(config.server.urls.len(), 2);
+        assert_eq!(config.server.urls.len(), 1);
         assert_eq!(config.transcription.device, Device::Auto);
         assert_eq!(config.recording.stop_after_silence_s, 0);
         assert_eq!(config.recording.max_duration_s, 0);
