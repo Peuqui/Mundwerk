@@ -4,11 +4,11 @@
 
 A floating dictation button: it appears while a text field is active. A short press records, another press has your
 STT-Suite transcribe it and writes the text at the cursor. A long press brings or hides the keyboard; whether it shows up
-otherwise is a setting. The button can be dragged; if the keyboard opens over it, it moves above it and back afterwards. Start and end sound like in the Windows app (`assets/sounds/`, at the
+otherwise is a setting. The button can be dragged; if the keyboard opens over it, it moves above it and back afterwards (a setting). Start and end sound like in the Windows app (`assets/sounds/`, at the
 media volume).
 
 While it records, a ✕ next to the button discards the recording. If the STT-Suite could not transcribe a recording,
-a ↻ there sends it again; if a text found no field, the button beside the badge inserts it. Adjustable as in the Windows app: longest recording and
+a ↻ there sends it again; if a text found no field, the button beside the badge inserts it (both can be switched off). Adjustable as in the Windows app: longest recording and
 end after silence (off by default), tones (melodic or sine) and their volume, Enter after the text (from Android 11),
 the waiting time per address and the size of the history; the history is in the app, a tap copies an entry.
 

@@ -33,6 +33,8 @@
             <Spinner android:id="@+id/device" style="@style/Dropdown" />
 
             <Switch android:id="@+id/keyboard_hidden" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/keyboard_hidden" />
+            <Switch android:id="@+id/avoid_keyboard" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/avoid_keyboard" />
+            <Switch android:id="@+id/offer_waiting" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/offer_waiting" />
             <TextView style="@style/Label" android:labelFor="@+id/connect_timeout_ms" android:text="@string/connect_timeout_ms" />
             <EditText android:id="@id/connect_timeout_ms" style="@style/Field" android:importantForAutofill="no" android:inputType="number" />
         </LinearLayout>

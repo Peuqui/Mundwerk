@@ -136,13 +136,12 @@ class Bubble(
 
     /** The top edge of the keyboard on the screen, `null` without one. */
     fun setKeyboardTop(value: Int?) {
-        if (value == keyboardTop) return
         keyboardTop = value
         keepAboveKeyboard()
     }
 
     private fun keepAboveKeyboard() {
-        val top = keyboardTop
+        val top = keyboardTop.takeIf { settings[Flag.AVOID_KEYBOARD] }
         val wanted = if (top != null && restY + screenOffsetY + size > top) top - screenOffsetY - size else restY
         if (wanted == layout.y) return
         layout.y = wanted
@@ -161,7 +160,7 @@ class Bubble(
         sideAction = when {
             !shown -> null
             phase == Phase.LISTENING -> Side.CANCEL
-            phase == Phase.READY -> waiting
+            phase == Phase.READY -> waiting.takeIf { settings[Flag.OFFER_WAITING] }
             else -> null
         }
         sideAction?.let {
