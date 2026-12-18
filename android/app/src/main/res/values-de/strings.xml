@@ -27,6 +27,7 @@
     <string name="press_enter">Nach dem Text Enter drücken (schickt im Chat sofort ab)</string>
     <string name="press_enter_unavailable">Enter geht erst ab Android 11.</string>
     <string name="history">Verlauf (Antippen kopiert)</string>
+    <string name="history_empty">Noch keine Diktate im Verlauf</string>
     <string name="copied">Kopiert</string>
     <string name="history_size">Diktate im Verlauf (0 = keine)</string>
     <string name="tone_style">Art der Töne</string>

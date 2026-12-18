@@ -4,14 +4,16 @@
 
 Ein schwebender Diktier-Knopf: Er erscheint, solange ein Textfeld aktiv ist. Kurzer Druck nimmt auf, erneuter Druck
 lässt die STT-Suite transkribieren und schreibt den Text an die Schreibmarke. Langer Druck (ohne Bewegung losgelassen) holt oder versteckt die
-Tastatur; ob sie sonst erscheint, ist eine Einstellung. Lang drücken und dann ziehen verschiebt den Knopf; er lässt sich frei verschieben und bleibt, wo man ihn loslässt. Start und Ende klingen wie in der Windows-App (`assets/sounds/`, in der
+Tastatur; ob sie sonst erscheint, ist eine Einstellung. Ein Doppeltipp zeigt den Verlauf neben dem Knopf:
+Antippen schreibt den Eintrag ins Feld (ohne Enter; ohne Feld wird er kopiert), ein Tipp daneben schließt die Liste.
+Lang drücken und dann ziehen verschiebt den Knopf; er lässt sich frei verschieben und bleibt, wo man ihn loslässt. Start und Ende klingen wie in der Windows-App (`assets/sounds/`, in der
 Medienlautstärke).
 
 Während der Aufnahme steht neben dem Knopf ein ✕, das sie verwirft. Konnte die STT-Suite eine
 Aufnahme nicht transkribieren, steht dort ↻ und sendet sie erneut; fand ein Text kein Feld, fügt der Knopf daneben ihn
 ein (beides abschaltbar). Wie in der Windows-App einstellbar: längste
 Aufnahme und Ende nach Stille (ab Werk aus), Töne (klangvoll oder Sinus, wie in Agent-Orc) und ihre Lautstärke, Enter nach dem Text (ab Android 11), die
-Wartezeit je Adresse und die Größe des Verlaufs; der Verlauf steht in der App, Antippen kopiert.
+Wartezeit je Adresse und die Größe des Verlaufs; der Verlauf steht auch in der App, dort kopiert Antippen.
 
 Stand: frühe Fassung, auf einem Handy mit Android 13 erprobt: Diktat und langer Druck für die Tastatur.
 Android 10 ist noch nicht erprobt. Ab Android 10; ab Android 13 schreibt die App wie eine Tastatur,

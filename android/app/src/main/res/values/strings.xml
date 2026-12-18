@@ -28,6 +28,7 @@
     <string name="press_enter">Press Enter after the text (sends a chat message at once)</string>
     <string name="press_enter_unavailable">Enter needs Android 11 or newer.</string>
     <string name="history">History (tap to copy)</string>
+    <string name="history_empty">No dictations in the history yet</string>
     <string name="copied">Copied</string>
     <string name="history_entry" translatable="false">%1$s\n%2$s</string>
     <string name="history_size">Dictations kept in the history (0 = none)</string>

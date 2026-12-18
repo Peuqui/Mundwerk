@@ -29,15 +29,16 @@ enum class Side(val icon: Int, val label: Int) {
 }
 
 /**
- * The floating dictation button: the STT-Suite's badge in a small window over all apps. A tap and a long press are
- * reported; dragging moves it. A small button beside it cancels the recording while it listens, and otherwise offers
- * what is still waiting: a recording to send again, or a text to insert.
+ * The floating dictation button: the STT-Suite's badge in a small window over all apps. A tap, a double tap and a
+ * long press are reported; dragging moves it. A small button beside it cancels the recording while it listens, and
+ * otherwise offers what is still waiting: a recording to send again, or a text to insert.
  */
 @SuppressLint("ClickableViewAccessibility", "SetJavaScriptEnabled", "ViewConstructor")
 class Bubble(
     context: Context,
     private val settings: Settings,
     private val onTap: () -> Unit,
+    private val onDoubleTap: () -> Unit,
     private val onLongPress: () -> Unit,
     private val onSide: (Side) -> Unit,
 ) : FrameLayout(context) {
@@ -82,6 +83,9 @@ class Bubble(
     private var startY = 0
     private var dragging = false
     private var longPressed = false
+    // When the last tap ended, and whether this touch follows it closely enough to be its second.
+    private var tappedAt: Long? = null
+    private var secondTap = false
     private val longPress = Runnable {
         longPressed = true
         performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
@@ -160,6 +164,10 @@ class Bubble(
         render()
     }
 
+    /** The button's edges on the screen, for what is placed beside it. */
+    val screenTop: Int get() = layout.y
+    val screenBottom: Int get() = layout.y + size
+
     private fun render() {
         page.evaluateJavascript("setPhase('${phase.name.lowercase()}'); setGpu($gpu)", null)
     }
@@ -176,6 +184,8 @@ class Bubble(
                 startY = layout.y
                 dragging = false
                 longPressed = false
+                secondTap = tappedAt?.let { event.eventTime - it <= ViewConfiguration.getDoubleTapTimeout() } == true
+                tappedAt = null
                 postDelayed(longPress, ViewConfiguration.getLongPressTimeout().toLong())
             }
             MotionEvent.ACTION_MOVE -> {
@@ -199,7 +209,11 @@ class Bubble(
                 removeCallbacks(longPress)
                 if (dragging) settings.bubblePosition = layout.x to layout.y
                 else if (longPressed) onLongPress()
-                else onTap()
+                else if (secondTap) onDoubleTap()
+                else {
+                    tappedAt = event.eventTime
+                    onTap()
+                }
             }
             MotionEvent.ACTION_CANCEL -> removeCallbacks(longPress)
         }

@@ -17,7 +17,8 @@ import java.util.concurrent.Executors
 
 /**
  * Shows the dictation button while a text field has the focus: tap to record, tap again to have the STT-Suite
- * transcribe and write the text at the cursor; a long press brings or hides the keyboard.
+ * transcribe and write the text at the cursor; a double tap shows the history; a long press brings or hides the
+ * keyboard.
  */
 private const val TICK_MS = 100L
 
@@ -27,6 +28,7 @@ class DictationService : AccessibilityService() {
     private val network = Executors.newSingleThreadExecutor()
     private lateinit var tones: Tones
     private lateinit var history: HistoryStore
+    private lateinit var historyPanel: HistoryPanel
     private val main = Handler(Looper.getMainLooper())
     private val watchLimits = Runnable(::checkLimits)
     private var recorder: Recorder? = null
@@ -47,7 +49,8 @@ class DictationService : AccessibilityService() {
         settings = Settings(this)
         tones = Tones(this, settings)
         history = HistoryStore(this)
-        bubble = Bubble(this, settings, ::toggleRecording, ::toggleKeyboard, ::onSide)
+        historyPanel = HistoryPanel(this, ::insertFromHistory)
+        bubble = Bubble(this, settings, ::toggleRecording, ::showHistory, ::toggleKeyboard, ::onSide)
         update()
     }
 
@@ -74,6 +77,7 @@ class DictationService : AccessibilityService() {
         main.removeCallbacks(watchLimits)
         softKeyboardController.showMode = SHOW_MODE_AUTO
         recorder?.stop()
+        historyPanel.close()
         bubble.hide()
         network.shutdown()
         super.onDestroy()
@@ -89,6 +93,7 @@ class DictationService : AccessibilityService() {
             bubble.show()
             askGpu()
         } else {
+            historyPanel.close()
             bubble.hide()
         }
     }
@@ -109,8 +114,28 @@ class DictationService : AccessibilityService() {
     }
 
     private fun toggleRecording() {
+        historyPanel.close()
         if (transcribing || starting) return
         if (recorder == null) startRecording() else finishRecording()
+    }
+
+    /**
+     * A double tap. Its first tap has started a recording, which is dropped without a sound. A first tap that ended
+     * one leaves it being transcribed: then the second does nothing.
+     */
+    private fun showHistory() {
+        if (transcribing) return
+        tones.takeBackStart()
+        closeMicrophone()
+        starting = false
+        bubble.setPhase(Phase.READY)
+        update()
+        if (bubble.shown) historyPanel.open(history.entries, bubble.screenTop, bubble.screenBottom)
+    }
+
+    // No Enter here: an old text picked from a list is not sent off at once. Without a field it is copied.
+    private fun insertFromHistory(text: String) {
+        if (!writeAtCursor(text)) copy(text)
     }
 
     private fun startRecording() {

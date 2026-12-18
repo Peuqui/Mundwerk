@@ -3,14 +3,14 @@
 [Deutsch](README.de.md)
 
 A floating dictation button: it appears while a text field is active. A short press records, another press has your
-STT-Suite transcribe it and writes the text at the cursor. A long press (released without moving) brings or hides the keyboard (with the keyboard hidden it is held down from the start, so it does not pop up first); pressing long and then moving drags the button; whether it shows up
+STT-Suite transcribe it and writes the text at the cursor. A long press (released without moving) brings or hides the keyboard (with the keyboard hidden it is held down from the start, so it does not pop up first); a double tap shows the history beside the button, where a tap writes the entry into the field (without Enter; without a field it is copied) and a tap elsewhere closes the list; pressing long and then moving drags the button; whether it shows up
 otherwise is a setting. The button can be dragged anywhere and stays where you leave it. Start and end sound like in the Windows app (`assets/sounds/`, at the
 media volume).
 
 While it records, a ✕ next to the button discards the recording. If the STT-Suite could not transcribe a recording,
 a ↻ there sends it again; if a text found no field, the button beside the badge inserts it (both can be switched off). Adjustable as in the Windows app: longest recording and
 end after silence (off by default), tones (melodic or sine) and their volume, Enter after the text (from Android 11),
-the waiting time per address and the size of the history; the history is in the app, a tap copies an entry.
+the waiting time per address and the size of the history; the history is also in the app, where a tap copies an entry.
 
 State: early version, tried on a phone with Android 13: dictation and the long press for the keyboard. Android 10 has not
 been tried yet. Runs from Android 10; from Android 13 the app writes like a keyboard and sees fields the keyboard is told about (Firefox), below that it sets the whole text

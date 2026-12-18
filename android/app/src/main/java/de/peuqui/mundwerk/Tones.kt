@@ -42,9 +42,14 @@ class Tones(context: Context, private val settings: Settings) {
         if (settings[Flag.TONES]) play(tones.stop)
     }
 
+    /** What waits for the start tone to end does not run. */
+    fun takeBackStart() {
+        pending?.let(main::removeCallbacks)
+    }
+
     /** Also takes back what waits for the start tone to end. */
     fun playCancel() {
-        pending?.let(main::removeCallbacks)
+        takeBackStart()
         if (settings[Flag.TONES]) play(tones.cancel)
     }
 

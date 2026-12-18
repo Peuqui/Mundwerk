@@ -2,8 +2,6 @@ package de.peuqui.mundwerk
 
 import android.Manifest
 import android.app.Activity
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -17,8 +15,6 @@ import android.widget.Spinner
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
-import java.text.DateFormat
-import java.util.Date
 import java.util.Locale
 
 class SettingsActivity : Activity() {
@@ -124,19 +120,6 @@ class SettingsActivity : Activity() {
         showHistory()
     }
 
-    private fun showHistory() {
-        val list = findViewById<LinearLayout>(R.id.history)
-        list.removeAllViews()
-        val format =
-            DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, resources.configuration.locales[0])
-        for (entry in HistoryStore(this).entries) {
-            val row = layoutInflater.inflate(R.layout.history_entry, list, false) as TextView
-            row.text = getString(R.string.history_entry, format.format(Date(entry.time)), entry.text)
-            row.setOnClickListener {
-                getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(null, entry.text))
-                Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show()
-            }
-            list.addView(row)
-        }
-    }
+    private fun showHistory() =
+        findViewById<LinearLayout>(R.id.history).showHistory(HistoryStore(this).entries) { copy(it) }
 }
