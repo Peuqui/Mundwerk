@@ -6,7 +6,6 @@
     <string name="token">Token</string>
     <string name="language">Diktiersprache</string>
     <string name="device">Transkribieren auf</string>
-    <string name="keyboard_hidden">Nur den Knopf zeigen, keine Tastatur (langer Druck auf den Knopf holt sie)</string>
     <string name="save">Speichern</string>
     <string name="saved">Gespeichert</string>
     <string name="allow_microphone">Mikrofon erlauben</string>

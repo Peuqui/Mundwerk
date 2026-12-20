@@ -21,7 +21,8 @@ fun AccessibilityService.writeAtCursor(text: String): Boolean {
 /** Before Android 13 a service can only set the whole text of a field, so the dictation is spliced into it. */
 private fun AccessibilityService.replaceFieldText(text: String): Boolean {
     val field = focusedTextField() ?: return false
-    val old = if (field.isShowingHintText) "" else field.text?.toString().orEmpty()
+    // Before Android 8 a service cannot tell a field's hint from its text.
+    val old = field.text?.toString().orEmpty()
     // A field that does not tell where its cursor is gets the dictation at the end.
     val start = field.textSelectionStart.takeIf { it in 0..old.length } ?: old.length
     val end = field.textSelectionEnd.takeIf { it in start..old.length } ?: start

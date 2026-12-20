@@ -3,7 +3,7 @@
 [Deutsch](README.de.md)
 
 A floating dictation button: it appears while a text field is active. A short press records, another press has your
-STT-Suite transcribe it and writes the text at the cursor. A long press (released without moving) brings or hides the keyboard (with the keyboard hidden it is held down from the start, so it does not pop up first); a double tap shows the history beside the button, where a tap writes the entry into the field (without Enter; without a field it is copied) and a tap elsewhere closes the list; pressing long and then moving drags the button; whether it shows up
+STT-Suite transcribe it and writes the text at the cursor. A double tap shows the history beside the button, where a tap writes the entry into the field (without Enter; without a field it is copied) and a tap elsewhere closes the list; pressing long and then moving drags the button; whether it shows up
 otherwise is a setting. The button can be dragged anywhere and stays where you leave it. Start and end sound like in the Windows app (`assets/sounds/`, at the
 media volume).
 
@@ -12,9 +12,9 @@ a ↻ there sends it again; if a text found no field, the button beside the badg
 end after silence (off by default), tones (melodic or sine) and their volume, Enter after the text (from Android 11),
 the waiting time per address and the size of the history; the history is also in the app, where a tap copies an entry.
 
-State: early version, tried on a phone with Android 13: dictation and the long press for the keyboard. Android 10 has not
-been tried yet. Runs from Android 10; from Android 13 the app writes like a keyboard and sees fields the keyboard is told about (Firefox), below that it sets the whole text
-of the field anew.
+This is the branch for Android 6: it builds with Android 6 as the minimum and leaves out the long press that hides
+or brings the keyboard, which Android has only from version 7. Enter after the text does not work here either, and
+before Android 8 the grey hint of an empty field may be taken for its text. It does not work yet: in one try on Android 6, transcription worked, but the service saw no text field.
 
 The app's own texts are German or English: by default following the phone, or chosen in the app. The language you dictate
 in is a separate choice and is detected automatically by default; German, English and further languages can be set.

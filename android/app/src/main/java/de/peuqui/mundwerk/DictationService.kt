@@ -17,8 +17,7 @@ import java.util.concurrent.Executors
 
 /**
  * Shows the dictation button while a text field has the focus: tap to record, tap again to have the STT-Suite
- * transcribe and write the text at the cursor; a double tap shows the history; a long press brings or hides the
- * keyboard.
+ * transcribe and write the text at the cursor; a double tap shows the history.
  */
 private const val TICK_MS = 100L
 
@@ -41,16 +40,12 @@ class DictationService : AccessibilityService() {
     private var failed: ByteArray? = null
     private var unwritten: String? = null
 
-
-    // Set by a long press: the keyboard is the other way round than set, until the field is left.
-    private var keyboardToggled = false
-
     override fun onServiceConnected() {
         settings = Settings(this)
         tones = Tones(this, settings)
         history = HistoryStore(this)
         historyPanel = HistoryPanel(this, ::insertFromHistory)
-        bubble = Bubble(this, settings, ::toggleRecording, ::showHistory, ::toggleKeyboard, ::onSide)
+        bubble = Bubble(this, settings, ::toggleRecording, ::showHistory, ::onSide)
         update()
     }
 
@@ -75,7 +70,6 @@ class DictationService : AccessibilityService() {
 
     override fun onDestroy() {
         main.removeCallbacks(watchLimits)
-        softKeyboardController.showMode = SHOW_MODE_AUTO
         recorder?.stop()
         historyPanel.close()
         bubble.hide()
@@ -86,8 +80,6 @@ class DictationService : AccessibilityService() {
     private fun update() {
         val fieldActive = inputStarted || focusedTextField() != null
         val wanted = fieldActive || settings[Flag.ALWAYS_SHOW] || starting || recorder != null || transcribing
-        if (!wanted) keyboardToggled = false
-        applyKeyboardMode()
         if (wanted == bubble.shown) return
         if (wanted) {
             bubble.show()
@@ -95,21 +87,6 @@ class DictationService : AccessibilityService() {
         } else {
             historyPanel.close()
             bubble.hide()
-        }
-    }
-
-    private fun applyKeyboardMode() {
-        // Held down before a field is focused, not after: the keyboard would pop up first and be pulled away again.
-        val hidden = settings[Flag.KEYBOARD_HIDDEN] != keyboardToggled
-        softKeyboardController.showMode = if (hidden) SHOW_MODE_HIDDEN else SHOW_MODE_AUTO
-    }
-
-    private fun toggleKeyboard() {
-        keyboardToggled = !keyboardToggled
-        applyKeyboardMode()
-        // A keyboard that was held down comes up only when the field is tapped again.
-        if (softKeyboardController.showMode == SHOW_MODE_AUTO) {
-            focusedTextField()?.performAction(AccessibilityNodeInfo.ACTION_CLICK)
         }
     }
 
@@ -225,7 +202,7 @@ class DictationService : AccessibilityService() {
         val client = client()
         network.execute {
             val result = runCatching { client.transcribe(wav) }
-            mainExecutor.execute {
+            main.post {
                 transcribing = false
                 bubble.setPhase(Phase.READY)
                 result.fold(::insert) { error ->
@@ -264,7 +241,7 @@ class DictationService : AccessibilityService() {
         network.execute {
             // Only the small mark depends on it; a server that fails shows up with the next dictation.
             val loaded = runCatching { client.onGpu() }.onFailure { Log.w("Mundwerk", "GPU status", it) }
-            mainExecutor.execute { bubble.setGpu(loaded.getOrDefault(false)) }
+            main.post { bubble.setGpu(loaded.getOrDefault(false)) }
         }
     }
 

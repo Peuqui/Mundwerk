@@ -7,7 +7,6 @@
     <string name="token">Token</string>
     <string name="language">Dictation language</string>
     <string name="device">Transcribe on</string>
-    <string name="keyboard_hidden">Show only the button, no keyboard (long press on the button brings it)</string>
     <string name="save">Save</string>
     <string name="saved">Saved</string>
     <string name="allow_microphone">Allow the microphone</string>

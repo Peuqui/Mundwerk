@@ -1,12 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Adaptive, or launchers and the system put the picture on a white plate. The inset leaves the badge as large as the
-     circle a launcher cuts out (72 of 108 dp). -->
-<!-- No monochrome layer: the badge has a filled face and would turn into a flat disc in a themed icon. -->
-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:ignore="MonochromeLauncherIcon">
-    <background android:drawable="@color/badge_face" />
-    <foreground>
-        <inset android:drawable="@mipmap/ic_launcher_badge" android:inset="18dp" />
-    </foreground>
-</adaptive-icon>
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@mipmap/ic_launcher_badge" />

@@ -24,7 +24,6 @@ enum class NumberSetting(val key: String, val default: Int) {
 
 /** A switch of the settings. */
 enum class Flag(val key: String, val default: Boolean) {
-    KEYBOARD_HIDDEN("keyboard_hidden", true),
     ALWAYS_SHOW("always_show", false),
     TONES("tones", true),
     PRESS_ENTER("press_enter", false),

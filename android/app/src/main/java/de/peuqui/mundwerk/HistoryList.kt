@@ -11,9 +11,10 @@ import java.text.DateFormat
 import java.util.Date
 
 /** The history as rows, for the settings and the list beside the button. */
+@Suppress("DEPRECATION") // Configuration.locales is Android 7.
 fun LinearLayout.showHistory(entries: List<Entry>, onPick: (String) -> Unit) {
     removeAllViews()
-    val format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, resources.configuration.locales[0])
+    val format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, resources.configuration.locale)
     for (entry in entries) {
         val row = LayoutInflater.from(context).inflate(R.layout.history_entry, this, false) as TextView
         row.text = context.getString(R.string.history_entry, format.format(Date(entry.time)), entry.text)

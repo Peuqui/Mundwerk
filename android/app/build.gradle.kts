@@ -18,10 +18,10 @@ android {
 
     defaultConfig {
         applicationId = "de.peuqui.mundwerk"
-        minSdk = 29
+        minSdk = 23
         targetSdk = 37
         versionCode = version[0] * 10_000 + version[1] * 100 + version[2]
-        versionName = version.joinToString(".")
+        versionName = version.joinToString(".") + "-android6"
     }
 
     if (signingFile.isFile) {

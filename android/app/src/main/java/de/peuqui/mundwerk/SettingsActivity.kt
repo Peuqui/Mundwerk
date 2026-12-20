@@ -39,7 +39,6 @@ class SettingsActivity : Activity() {
             NumberSetting.HISTORY_SIZE to R.id.history_size,
         ).mapValues { findViewById<EditText>(it.value) }
         val flags = mapOf(
-            Flag.KEYBOARD_HIDDEN to R.id.keyboard_hidden,
             Flag.ALWAYS_SHOW to R.id.always_show,
             Flag.TONES to R.id.tones,
             Flag.PRESS_ENTER to R.id.press_enter,
