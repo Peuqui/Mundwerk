@@ -16,6 +16,10 @@ State: early version, tried on a phone with Android 13: dictation and the long p
 been tried yet. Runs from Android 10; from Android 13 the app writes like a keyboard and sees fields the keyboard is told about (Firefox), below that it sets the whole text
 of the field anew.
 
+The top of the app says whether Mundwerk is on. **Pause** keeps the service loaded, but it listens to nothing and shows
+no button; *Resume* brings it back. **Quit altogether** switches the accessibility service off; only Android's
+accessibility settings switch it on again, Android lets no app do that itself.
+
 The app's own texts are German or English: by default following the phone, or chosen in the app. The language you dictate
 in is a separate choice and is detected automatically by default; German, English and further languages can be set.
 

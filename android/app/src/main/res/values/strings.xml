@@ -45,4 +45,10 @@
     <string name="error_resend_hint">%1$s\nTap ↻ to send the recording again.</string>
     <string name="always_show">Always show the button, also when no text field is recognized (for apps whose fields are not seen)</string>
     <string name="offer_waiting">Offer a button beside the badge for a recording to send again or a text to insert</string>
+    <string name="state_on">Mundwerk is on</string>
+    <string name="state_paused">Paused: loaded, listens to nothing</string>
+    <string name="state_off">Off. Only the accessibility settings switch it on.</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="quit">Quit altogether</string>
 </resources>

@@ -19,6 +19,10 @@ Stand: frühe Fassung, auf einem Handy mit Android 13 erprobt: Diktat und langer
 Android 10 ist noch nicht erprobt. Ab Android 10; ab Android 13 schreibt die App wie eine Tastatur,
 darunter setzt sie den ganzen Feldtext neu.
 
+Oben in der App steht, ob Mundwerk an ist. **Pause** lässt den Dienst geladen, aber er hört auf nichts und zeigt keinen
+Knopf; *Fortsetzen* holt ihn zurück. **Ganz beenden** schaltet die Bedienungshilfe ab; wieder einschalten lässt sie sich
+nur in den Bedienungshilfen von Android, das erlaubt Android keiner App selbst.
+
 Die Oberfläche der App ist Deutsch oder Englisch: ab Werk nach der Sprache des Handys, in der App auch fest wählbar. Die
 Diktiersprache ist eine eigene Auswahl und steht ab Werk auf automatischer Erkennung; fest wählbar sind Deutsch,
 Englisch und weitere Sprachen.

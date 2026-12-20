@@ -29,6 +29,8 @@ enum class Flag(val key: String, val default: Boolean) {
     TONES("tones", true),
     PRESS_ENTER("press_enter", false),
     OFFER_WAITING("offer_waiting", true),
+    // Set by the button at the top of the app, not by saving the settings.
+    PAUSED("paused", false),
 }
 
 /** The settings, stored in the app's private preferences. */

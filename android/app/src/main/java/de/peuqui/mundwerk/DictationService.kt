@@ -23,6 +23,14 @@ import java.util.concurrent.Executors
 private const val TICK_MS = 100L
 
 class DictationService : AccessibilityService() {
+    companion object {
+        /** The service while the accessibility settings have it on, for the buttons of the app. */
+        var running: DictationService? = null
+            private set
+    }
+
+    // The events the service's XML asks for; none while paused.
+    private var listenedEvents = 0
     private lateinit var settings: Settings
     private lateinit var bubble: Bubble
     private val network = Executors.newSingleThreadExecutor()
@@ -51,7 +59,32 @@ class DictationService : AccessibilityService() {
         history = HistoryStore(this)
         historyPanel = HistoryPanel(this, ::insertFromHistory)
         bubble = Bubble(this, settings, ::toggleRecording, ::showHistory, ::toggleKeyboard, ::onSide)
-        update()
+        listenedEvents = serviceInfo.eventTypes
+        running = this
+        applyPause()
+    }
+
+    /** Paused, the service stays loaded but listens to nothing and shows nothing. */
+    fun applyPause() {
+        val paused = settings[Flag.PAUSED]
+        serviceInfo = serviceInfo.apply { eventTypes = if (paused) 0 else listenedEvents }
+        if (!paused) return update()
+        // As a double tap drops a recording that has just begun: the microphone must not open afterwards.
+        tones.takeBackStart()
+        closeMicrophone()
+        starting = false
+        bubble.setPhase(Phase.READY)
+        keyboardToggled = false
+        softKeyboardController.showMode = SHOW_MODE_AUTO
+        historyPanel.close()
+        bubble.hide()
+    }
+
+    /** Switch the service off altogether. Only the accessibility settings switch it on again. */
+    fun quit() {
+        settings[Flag.PAUSED] = false
+        running = null
+        disableSelf()
     }
 
     // @TargetApi, not androidx's @RequiresApi: the app has no androidx dependency, and below Android 13 nothing calls this.
@@ -74,6 +107,7 @@ class DictationService : AccessibilityService() {
     override fun onInterrupt() {}
 
     override fun onDestroy() {
+        running = null
         main.removeCallbacks(watchLimits)
         softKeyboardController.showMode = SHOW_MODE_AUTO
         recorder?.stop()
@@ -84,6 +118,7 @@ class DictationService : AccessibilityService() {
     }
 
     private fun update() {
+        if (settings[Flag.PAUSED]) return
         val fieldActive = inputStarted || focusedTextField() != null
         val wanted = fieldActive || settings[Flag.ALWAYS_SHOW] || starting || recorder != null || transcribing
         if (!wanted) keyboardToggled = false

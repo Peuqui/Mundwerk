@@ -11,9 +11,14 @@
         android:padding="16dp">
 
         <LinearLayout style="@style/Card">
+            <TextView android:id="@+id/service_state" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="18sp" android:textStyle="bold" />
+            <Button android:id="@+id/service_switch" style="@style/PrimaryButton" />
+            <Button android:id="@+id/service_quit" style="@style/SoftButton" android:text="@string/quit" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
             <TextView android:id="@+id/microphone_state" android:layout_width="match_parent" android:layout_height="wrap_content" />
             <Button android:id="@+id/allow_microphone" style="@style/SoftButton" android:text="@string/allow_microphone" />
-            <Button android:id="@+id/open_accessibility" style="@style/SoftButton" android:text="@string/open_accessibility" />
         </LinearLayout>
 
         <LinearLayout style="@style/Card">

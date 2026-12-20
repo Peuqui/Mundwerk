@@ -43,4 +43,10 @@
     <string name="error_resend_hint">%1$s\n↻ sendet die Aufnahme erneut.</string>
     <string name="always_show">Knopf immer zeigen, auch wenn kein Textfeld erkannt wird (für Apps, deren Felder nicht erkannt werden)</string>
     <string name="offer_waiting">Neben dem Knopf anbieten, eine Aufnahme erneut zu senden oder einen Text einzufügen</string>
+    <string name="state_on">Mundwerk ist an</string>
+    <string name="state_paused">Pausiert: geladen, hört auf nichts</string>
+    <string name="state_off">Aus. Einschalten geht nur in den Bedienungshilfen.</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Fortsetzen</string>
+    <string name="quit">Ganz beenden</string>
 </resources>

@@ -105,8 +105,19 @@ class SettingsActivity : Activity() {
         findViewById<Button>(R.id.allow_microphone).setOnClickListener {
             requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 0)
         }
-        findViewById<Button>(R.id.open_accessibility).setOnClickListener {
-            startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        findViewById<Button>(R.id.service_switch).setOnClickListener {
+            val service = DictationService.running
+            if (service == null) {
+                startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            } else {
+                settings[Flag.PAUSED] = !settings[Flag.PAUSED]
+                service.applyPause()
+                showService()
+            }
+        }
+        findViewById<Button>(R.id.service_quit).setOnClickListener {
+            DictationService.running?.quit()
+            showService()
         }
     }
 
@@ -118,6 +129,25 @@ class SettingsActivity : Activity() {
         state.setText(if (granted) R.string.state_microphone_ok else R.string.state_microphone_missing)
         state.setTextColor(getColor(if (granted) R.color.accent_success else R.color.primary))
         showHistory()
+        showService()
+    }
+
+    // The service connects a moment after it was switched on, which may be after onResume.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) showService()
+    }
+
+    private fun showService() {
+        val on = DictationService.running != null
+        val paused = on && Settings(this)[Flag.PAUSED]
+        val state = findViewById<TextView>(R.id.service_state)
+        state.setText(if (!on) R.string.state_off else if (paused) R.string.state_paused else R.string.state_on)
+        state.setTextColor(getColor(if (on && !paused) R.color.accent_success else R.color.primary))
+        findViewById<Button>(R.id.service_switch).setText(
+            if (!on) R.string.open_accessibility else if (paused) R.string.resume else R.string.pause,
+        )
+        findViewById<Button>(R.id.service_quit).isEnabled = on
     }
 
     private fun showHistory() =
