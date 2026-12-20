@@ -38,7 +38,7 @@ Mundwerk is a small tray app for Windows (Rust and [Tauri](https://tauri.app)), 
 from another machine the suite needs its token and has to listen beyond its own machine (`STT_HOST=0.0.0.0`); its
 README's section *Security* says how. The token is in `~/.config/stt-suite/token` on the suite's machine.
 
-**2. Mundwerk.** Until there is a release, build `mundwerk.exe` as described under [Building](#building). It is a single
+**2. Mundwerk.** Download `mundwerk.exe` from the newest *Mundwerk for Windows* entry under [Releases](https://github.com/Peuqui/Mundwerk/releases), or build it as described under [Building](#building). It is a single
 file without installation; Windows 10 and 11 bring the WebView2 it needs. Windows SmartScreen warns about an unsigned
 program the first time: *More info*, then *Run anyway*.
 
@@ -148,6 +148,9 @@ and llvm, here version 17 in `/usr/lib/llvm-17/bin`):
 PATH="/usr/lib/llvm-17/bin:$PATH" cargo xwin clippy --target x86_64-pc-windows-msvc -p mundwerk
 cd src-tauri && PATH="/usr/lib/llvm-17/bin:$PATH" cargo tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc --no-bundle
 ```
+
+For a release, put `RUSTFLAGS="--remap-path-prefix=$HOME=~"` before the build command, so that the program carries no paths
+of the building computer.
 
 The result is `target/x86_64-pc-windows-msvc/release/mundwerk.exe`. The version of both apps is the one in the
 root `Cargo.toml` (`[workspace.package]`); the settings windows show it. An installer (leave out `--no-bundle`) also needs

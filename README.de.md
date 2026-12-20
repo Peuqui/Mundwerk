@@ -42,7 +42,7 @@ Aufrufe von einem anderen Rechner braucht die Suite ihr Token und muss über ihr
 (`STT_HOST=0.0.0.0`); wie, steht in ihrem README im Abschnitt *Sicherheit*. Das Token liegt auf dem Rechner der Suite in
 `~/.config/stt-suite/token`.
 
-**2. Mundwerk.** Bis es ein Release gibt, `mundwerk.exe` bauen, wie unter [Bauen](#bauen) beschrieben. Es ist eine
+**2. Mundwerk.** `mundwerk.exe` aus dem neuesten Eintrag *Mundwerk for Windows* unter [Releases](https://github.com/Peuqui/Mundwerk/releases) laden oder bauen, wie unter [Bauen](#bauen) beschrieben. Es ist eine
 einzelne Datei ohne Installation; Windows 10 und 11 bringen das nötige WebView2 mit. Windows SmartScreen warnt beim
 ersten Start vor einem nicht signierten Programm: *Weitere Informationen*, dann *Trotzdem ausführen*.
 
@@ -155,6 +155,9 @@ llvm, hier die Version 17 unter `/usr/lib/llvm-17/bin`):
 PATH="/usr/lib/llvm-17/bin:$PATH" cargo xwin clippy --target x86_64-pc-windows-msvc -p mundwerk
 cd src-tauri && PATH="/usr/lib/llvm-17/bin:$PATH" cargo tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc --no-bundle
 ```
+
+Für ein Release `RUSTFLAGS="--remap-path-prefix=$HOME=~"` vor den Bau-Befehl setzen, damit das Programm keine Pfade des
+bauenden Rechners trägt.
 
 Das Ergebnis ist `target/x86_64-pc-windows-msvc/release/mundwerk.exe`. Die Version beider Apps steht in der
 `Cargo.toml` im Hauptordner (`[workspace.package]`); die Einstellungsfenster zeigen sie an. Ein Installer (`--no-bundle` weglassen) braucht
