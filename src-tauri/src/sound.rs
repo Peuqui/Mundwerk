@@ -84,11 +84,11 @@ fn start(source: &str, volume_percent: u8) -> Result<JoinHandle<()>, String> {
 
 fn decode(source: &str) -> Result<Decoder<Cursor<Vec<u8>>>, String> {
     let bytes = match source.strip_prefix(BUILTIN_PREFIX) {
-        Some(name) => BUILTIN
-            .iter()
-            .find(|(builtin, _)| *builtin == name)
-            .map(|(_, bytes)| bytes.to_vec())
-            .ok_or_else(|| format!("no built-in sound {name:?} (ping, pong, break, sine-high, sine-mid, sine-low)"))?,
+        Some(name) => {
+            BUILTIN.iter().find(|(builtin, _)| *builtin == name).map(|(_, bytes)| bytes.to_vec()).ok_or_else(|| {
+                format!("no built-in sound {name:?} (ping, pong, break, sine-high, sine-mid, sine-low)")
+            })?
+        }
         None => std::fs::read(source).map_err(|error| format!("sound {source:?}: {error}"))?,
     };
     Decoder::new(Cursor::new(bytes)).map_err(|error| format!("sound {source:?}: {error}"))

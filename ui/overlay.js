@@ -12,7 +12,7 @@ listen(STATUS_EVENT, async ({ payload }) => {
   // Read each time: the settings may have changed language and opacity.
   await loadTexts()
   pill.className = payload.state
-  const words = { listening: t('overlay.listening'), transcribing: t('overlay.transcribing'), error: payload.detail, idle: '' }
+  const words = { listening: t('overlay.listening'), transcribing: t('overlay.transcribing'), error: payload.detail, idle: '', paused: '' }
   text.textContent = words[payload.state]
   pill.style.opacity = await invoke('overlay_opacity')
 })

@@ -21,6 +21,7 @@ const GPU_EVENT: &str = "mundwerk://gpu";
 #[serde(tag = "state", content = "detail", rename_all = "snake_case")]
 pub enum Status {
     Idle,
+    Paused,
     Listening,
     Transcribing,
     Error(String),
@@ -88,7 +89,7 @@ fn show(app: &AppHandle, status: &Status) {
         if let Err(error) = overlay.emit(STATUS_EVENT, status) {
             log::error!("overlay: {error}");
         }
-        let visible = floating && *status != Status::Idle;
+        let visible = floating && !matches!(status, Status::Idle | Status::Paused);
         if let Err(error) = if visible { overlay.show() } else { overlay.hide() } {
             log::error!("overlay show/hide: {error}");
         }

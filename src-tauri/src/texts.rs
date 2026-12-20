@@ -39,6 +39,7 @@ pub fn status(status: &Status) -> String {
     let app = tr("app");
     match status {
         Status::Idle => format!("{app}: {}", tr("status.idle")),
+        Status::Paused => format!("{app}: {}", tr("status.paused")),
         Status::Listening => format!("{app}: {}", tr("status.listening")),
         Status::Transcribing => format!("{app}: {}", tr("status.transcribing")),
         Status::Error(message) => format!("{app}: {message}"),

@@ -43,7 +43,7 @@ file without installation; Windows 10 and 11 bring the WebView2 it needs. Window
 program the first time: *More info*, then *Run anyway*.
 
 **3. First start.** No window opens: Mundwerk sits in the tray (the yellow-orange sound waves of the STT-Suite, maybe behind the
-`^`). Its menu has the settings, the overlay switch, the history, *send again*, the log and *quit*. In the settings:
+`^`). Its menu has the settings, the overlay switch, the history, *send again*, the log, *pause* and *quit*. In the settings:
 
 - under *STT-Suite*, the addresses of your suite (tried top to bottom) and its **token**;
 - under *Triggers*, click *Record* and press the key or mouse button you want; choose *hold* or *on and off*;
@@ -62,6 +62,9 @@ the program below get the press too; usually it stays off, so a side button does
 
 **Cancel.** Escape (or the key you set) throws a running recording away, with the break sound. It is swallowed while
 a recording runs and passes untouched otherwise.
+
+**Pause.** With *pause* in the menu Mundwerk stays loaded but takes no key or mouse button; they all pass untouched,
+and the icon is grey. *Quit* closes the program.
 
 **Where the text goes.** Into the field that has the focus when the text comes back from the STT-Suite. Two dictations
 in a row into the same window get a space between them.

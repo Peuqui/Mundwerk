@@ -79,6 +79,7 @@ pub struct Controller {
     min_press: Duration,
     modifiers: Modifiers,
     state: State,
+    paused: bool,
 }
 
 impl Controller {
@@ -107,6 +108,7 @@ impl Controller {
             min_press: Duration::from_millis(config.recording.min_press_ms),
             modifiers: Modifiers::default(),
             state: State::Idle,
+            paused: false,
         })
     }
 
@@ -122,12 +124,36 @@ impl Controller {
         matches!(self.state, State::Recording { .. })
     }
 
+    #[must_use]
+    pub fn is_paused(&self) -> bool {
+        self.paused
+    }
+
+    /// Paused, no trigger is taken and nothing is swallowed; only the modifiers are still followed. A running
+    /// recording is dropped.
+    pub fn set_paused(&mut self, paused: bool) -> Action {
+        self.paused = paused;
+        for armed in &mut self.armed {
+            armed.held = false;
+        }
+        if let Some((_, held)) = &mut self.again {
+            *held = false;
+        }
+        if paused && self.is_recording() {
+            self.state = State::Idle;
+            Action::Discard
+        } else {
+            Action::Nothing
+        }
+    }
+
     pub fn handle(&mut self, event: &Event, now: Instant) -> Outcome {
         match event {
             Event::Modifier(modifier, press) => {
                 self.set_modifier(*modifier, *press == Press::Down);
                 PASS
             }
+            _ if self.paused => PASS,
             Event::Key(name, press) => self.input(&Input::Key(name.clone()), *press, now),
             Event::Mouse(name, press) => self.input(&Input::Mouse(name.clone()), *press, now),
         }
@@ -272,6 +298,22 @@ mod tests {
 
     const LONG: Duration = Duration::from_millis(800);
     const SHORT: Duration = Duration::from_millis(100);
+
+    #[test]
+    fn paused_takes_and_swallows_nothing() {
+        let mut controller = controller();
+        let now = Instant::now();
+        controller.handle(&key("F9", Press::Down), now);
+        assert_eq!(controller.set_paused(true), Action::Discard);
+        assert!(!controller.is_recording());
+        assert_eq!(controller.handle(&key("F9", Press::Down), now), PASS);
+        assert_eq!(controller.handle(&mouse("X2", Press::Down), now), PASS);
+        controller.handle(&Event::Modifier(Modifier::Ctrl, Press::Down), now);
+        assert_eq!(controller.held_modifiers().names(), ["Ctrl"]);
+        controller.handle(&Event::Modifier(Modifier::Ctrl, Press::Up), now);
+        assert_eq!(controller.set_paused(false), Action::Nothing);
+        assert_eq!(controller.handle(&key("F9", Press::Down), now).action, Action::Start);
+    }
 
     #[test]
     fn hold_records_while_held() {

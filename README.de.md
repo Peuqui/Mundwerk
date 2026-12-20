@@ -48,7 +48,7 @@ ersten Start vor einem nicht signierten Programm: *Weitere Informationen*, dann 
 
 **3. Erster Start.** Es öffnet sich kein Fenster: Mundwerk sitzt im Infobereich (die gelb-orangen Schallwellen der STT-Suite,
 eventuell hinter dem `^`). Sein Menü hat die Einstellungen, den Overlay-Schalter, den Verlauf, *erneut senden*, das
-Protokoll und *Beenden*. In den Einstellungen:
+Protokoll, *Pause* und *Beenden*. In den Einstellungen:
 
 - unter *STT-Suite* die Adressen deiner Suite (von oben nach unten versucht) und ihr **Token**;
 - unter *Auslöser* auf *Aufnehmen* klicken und die gewünschte Taste oder Maustaste drücken; *gedrückt halten* oder *an
@@ -69,6 +69,9 @@ aus, damit eine Seitentaste nicht nebenbei im Browser zurückblättert.
 
 **Abbrechen.** Esc (oder die eingestellte Taste) verwirft eine laufende Aufnahme, mit dem Break-Ton. Während einer
 Aufnahme wird die Taste geschluckt, sonst geht sie unberührt durch.
+
+**Pause.** Mit *Pause* im Menü bleibt Mundwerk geladen, nimmt aber keine Taste und keinen Mausknopf an; alle gehen
+unberührt durch, das Symbol ist grau. *Beenden* schließt das Programm.
 
 **Wohin der Text geht.** In das Feld, das den Fokus hat, wenn der Text von der STT-Suite zurückkommt. Zwei Diktate
 hintereinander ins selbe Fenster bekommen ein Leerzeichen dazwischen.

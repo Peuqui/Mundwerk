@@ -1,5 +1,5 @@
 //! The tray icon: its picture (the dictation badge in its state) and tooltip show the state, its menu has the settings, the overlay switch, the
-//! history (a click copies an entry) and quitting.
+//! history (a click copies an entry), the pause and quitting.
 
 use std::sync::Arc;
 
@@ -18,6 +18,7 @@ const TRAY: &str = "mundwerk";
 const SETTINGS_ITEM: &str = "settings";
 const OVERLAY_ITEM: &str = "overlay";
 const QUIT_ITEM: &str = "quit";
+const PAUSE_ITEM: &str = "pause";
 const LOG_ITEM: &str = "log";
 const RESEND_ITEM: &str = "resend";
 const HISTORY_PREFIX: &str = "history:";
@@ -42,12 +43,14 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
 pub fn show_status(app: &AppHandle, status: &Status, tooltip: &str) {
     let Some(tray) = app.tray_by_id(TRAY) else { return };
     let icon = match status {
-        Status::Idle => ICON_IDLE,
+        Status::Idle | Status::Paused => ICON_IDLE,
         Status::Listening => ICON_LISTENING,
         Status::Transcribing => ICON_TRANSCRIBING,
         Status::Error(_) => ICON_ERROR,
     };
-    if let Ok(image) = Image::from_bytes(icon) {
+    // Paused, the idle icon in grey.
+    let image = Image::from_bytes(icon).map(|image| if *status == Status::Paused { grey(&image) } else { image });
+    if let Ok(image) = image {
         let _ = tray.set_icon(Some(image));
     }
     let _ = tray.set_tooltip(Some(tooltip));
@@ -56,9 +59,20 @@ pub fn show_status(app: &AppHandle, status: &Status, tooltip: &str) {
     }
 }
 
+fn grey(image: &Image) -> Image<'static> {
+    let mut pixels = image.rgba().to_vec();
+    for pixel in pixels.as_chunks_mut::<4>().0 {
+        let mean = (u16::from(pixel[0]) + u16::from(pixel[1]) + u16::from(pixel[2])) / 3;
+        // The mean of three bytes is a byte.
+        pixel[..3].fill(u8::try_from(mean).unwrap_or(u8::MAX));
+    }
+    Image::new_owned(pixels, image.width(), image.height())
+}
+
 fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     let shared = app.try_state::<Arc<Shared>>();
     let floating = shared.as_ref().is_some_and(|shared| lock(&shared.config).overlay.mode == OverlayMode::Floating);
+    let paused = shared.as_ref().is_some_and(|shared| shared.is_paused());
     let entries: Vec<String> = shared
         .as_ref()
         .map(|shared| lock(&shared.history).entries().map(|entry| label(&entry.when, &entry.text)).collect())
@@ -85,6 +99,7 @@ fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
         menu.append(&MenuItem::with_id(app, RESEND_ITEM, texts::tr("tray.resend"), true, None::<&str>)?)?;
     }
     menu.append(&PredefinedMenuItem::separator(app)?)?;
+    menu.append(&CheckMenuItem::with_id(app, PAUSE_ITEM, texts::tr("tray.pause"), true, paused, None::<&str>)?)?;
     menu.append(&MenuItem::with_id(app, LOG_ITEM, texts::tr("tray.open_log"), true, None::<&str>)?)?;
     menu.append(&MenuItem::with_id(app, QUIT_ITEM, texts::tr("tray.quit"), true, None::<&str>)?)?;
     Ok(menu)
@@ -103,6 +118,7 @@ fn clicked(app: &AppHandle, id: &str) {
         SETTINGS_ITEM => settings::open(app),
         OVERLAY_ITEM => settings::toggle_overlay(app),
         QUIT_ITEM => app.exit(0),
+        PAUSE_ITEM => toggle_pause(app),
         LOG_ITEM => open_log(app),
         RESEND_ITEM => resend(app),
         _ => {
@@ -119,6 +135,14 @@ fn resend(app: &AppHandle) {
         if let Some(reporter) = app.try_state::<crate::status::Reporter>() {
             reporter.report(shared.status());
         }
+    }
+}
+
+fn toggle_pause(app: &AppHandle) {
+    let Some(shared) = app.try_state::<Arc<Shared>>() else { return };
+    shared.set_paused(!shared.is_paused());
+    if let Some(reporter) = app.try_state::<crate::status::Reporter>() {
+        reporter.report(shared.status());
     }
 }
 

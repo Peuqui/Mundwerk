@@ -59,12 +59,27 @@ impl Shared {
         outcome.swallow
     }
 
+    pub fn is_paused(&self) -> bool {
+        lock(&self.controller).is_paused()
+    }
+
+    /// The tray's pause: see [`Controller::set_paused`].
+    pub fn set_paused(&self, paused: bool) {
+        let action = lock(&self.controller).set_paused(paused);
+        if action != Action::Nothing {
+            // The recorder runs as long as the app: a send cannot fail.
+            let _ = self.recorder.send(action);
+        }
+    }
+
     /// What Mundwerk is doing now (the one place that decides it): recording wins over transcribing.
     pub fn status(&self) -> Status {
         if lock(&self.controller).is_recording() {
             Status::Listening
         } else if self.pending.load(Ordering::SeqCst) > 0 {
             Status::Transcribing
+        } else if self.is_paused() {
+            Status::Paused
         } else {
             Status::Idle
         }
@@ -93,7 +108,10 @@ impl Shared {
 
     /// New settings (the settings window saved them): triggers, history size and everything else from now on.
     pub fn apply(&self, config: Config) -> Result<(), String> {
-        *lock(&self.controller) = Controller::new(&config).map_err(|error| error.to_string())?;
+        let mut controller = Controller::new(&config).map_err(|error| error.to_string())?;
+        // Saving the settings does not end a pause.
+        controller.set_paused(self.is_paused());
+        *lock(&self.controller) = controller;
         lock(&self.history).resize(config.history.size);
         *lock(&self.config) = config;
         Ok(())
